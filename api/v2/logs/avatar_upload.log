@@ -1,0 +1,42 @@
+[2026-03-02 16:18:15] ========== NEW AVATAR UPLOAD REQUEST ==========
+[2026-03-02 16:18:15] 📊 Request method: POST
+[2026-03-02 16:18:15] 📊 Content-Type: multipart/form-data; boundary=03e148ae-7fcc-41ea-87ab-7a98b693ffb3
+[2026-03-02 16:18:15] 📊 REQUEST_URI: /api/v2/?type=upload_user_avatar&access_token=4acd30492c9939734aec1525b7a789a16738f419e95ce0f18531e8dbdc4dcbc2e3d674247579281947bd8ac1becf213f155a82244b4a696a&s=2ad9c757daccdfff436dc226779e20b719f6d6f8
+[2026-03-02 16:18:15] 📊 SCRIPT_FILENAME: /var/www/www-root/data/www/worldmates.club/api-v2.php
+[2026-03-02 16:18:15] 📊 Called through index.php: NO (config NOT loaded)
+[2026-03-02 16:18:15] 📊 $sqlConnect exists: YES
+[2026-03-02 16:18:15] 📊 $wo exists: YES
+[2026-03-02 16:18:15] ✓ access_token received: 4acd30492c9939734aec...
+[2026-03-02 16:18:15] 🔍 Step 1: Validating access token...
+[2026-03-02 16:18:15] ✓ Function Wo_ValidateAccessToken exists
+[2026-03-02 16:18:15] ✓ Wo_ValidateAccessToken returned: '25'
+[2026-03-02 16:18:15] ✓ Valid user_id: 25
+[2026-03-02 16:18:15] 🔍 Step 2: Loading user data for user_id=25...
+[2026-03-02 16:18:15] ✓ User data loaded: username=Alinusik
+[2026-03-02 16:18:15] ✓ $wo['user'] and $wo['loggedin'] set successfully
+[2026-03-02 16:18:15] 🔍 Step 3: Checking uploaded file...
+[2026-03-02 16:18:15] 📂 $_FILES dump: Array
+(
+    [file] => Array
+        (
+            [name] => 1000014871.jpg
+            [full_path] => 1000014871.jpg
+            [type] => image/jpeg
+            [tmp_name] => /var/www/www-root/data/mod-tmp/phpcpmd3e2kuf6o4PVTX16
+            [error] => 0
+            [size] => 3722861
+        )
+
+)
+
+[2026-03-02 16:18:15] ✓ Remapped $_FILES['file'] to $_FILES['avatar']
+[2026-03-02 16:18:15] ✓ File uploaded to tmp: /var/www/www-root/data/mod-tmp/phpcpmd3e2kuf6o4PVTX16
+[2026-03-02 16:18:15] 🖼️ Avatar upload: user_id=25, file=1000014871.jpg, size=3722861
+[2026-03-02 16:18:15] 🔍 Step 4: Calling Wo_UploadImage...
+[2026-03-02 16:18:17] 🖼️ Upload result: SUCCESS
+[2026-03-02 16:18:17] ✓ Cache cleared
+[2026-03-02 16:18:17] ✅ Avatar saved to DB: https://worldmates.club/upload/photos/2026/03/3J8JKVrJIzrYzNsDzRWj_02_7b31505461f840addbb697d632adb5e1_avatar.jpg?cache=0
+[2026-03-02 16:18:17] ✅ Response: url=https://worldmates.club/upload/photos/2026/03/3J8JKVrJIzrYzNsDzRWj_02_7b31505461f840addbb697d632adb5e1_avatar.jpg?cache=0, avatar=https://worldmates.club/upload/photos/2026/03/3J8JKVrJIzrYzNsDzRWj_02_7b31505461f840addbb697d632adb5e1_avatar.jpg?cache=0
+[2026-03-02 16:18:17] ✅ SUCCESS - Sending successful response
+[2026-03-02 16:18:17] ========== REQUEST COMPLETED ==========
+

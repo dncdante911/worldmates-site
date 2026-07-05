@@ -1,0 +1,12 @@
+<div class="page-margin">
+	<div class="container">
+		<!-- Rendered client-side by streamController.ts (web-e2ee-src/, its own
+		wondertag-stream.bundle.js -- see build.mjs's file header for why this
+		page gets a separate bundle from the rest of the site), called from
+		container.phtml's bootstrap with the channel_id read from this element's
+		data attribute -- same thin-shell approach as channel-view.phtml. -->
+		<div id="wm-stream-root" data-channel-id="<?php echo (int) $_GET['id']; ?>">
+			<div class="wm-skeleton-header"><div class="wm-skel wm-skel-avatar-lg"></div><div class="wm-skel-lines"><div class="wm-skel wm-skel-line-lg"></div><div class="wm-skel wm-skel-line-sm"></div></div></div>
+		</div>
+	</div>
+</div>

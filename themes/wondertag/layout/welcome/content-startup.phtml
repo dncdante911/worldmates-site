@@ -1,0 +1,548 @@
+<?php 
+$wondertage_settings = array();
+if (mysqli_query($wo['sqlConnect'], "DESCRIBE `wondertage_settings`" )) {
+	$settings = $db->get('wondertage_settings');
+	foreach ($settings as $key => $value) {
+		$wondertage_settings[$value->name] = $value->value;
+	}
+}
+?>
+
+<script>window.addEventListener('resize', () => {let vh = window.innerHeight * 0.01;document.documentElement.style.setProperty('--vh', `${vh}px`);});</script>
+<div class="container-v5">
+      <div class="forms-container">
+        <div class="signin-signup">
+          <form id="login" method="post" class="sign-in-form form-class">
+              <a class="logo" href="<?php echo $wo['config']['site_url'];?>"><img src="<?php echo $wo['config']['theme_url'];?>/img/logo.<?php echo $wo['config']['logo_extension'];?>" alt="Logo"> </a>
+			<h2 class="title"><?php echo $wo['lang']['welcome_']?></h2>
+			<div class="valign tag_auth_animation d-none log_in_auth"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 367.805 367.805" xml:space="preserve"> <g> <path style="fill:#5b158c;" d="M183.903,0.001c101.566,0,183.902,82.336,183.902,183.902s-82.336,183.902-183.902,183.902 S0.001,285.469,0.001,183.903l0,0C-0.288,82.625,81.579,0.29,182.856,0.001C183.205,0,183.554,0,183.903,0.001z"/> <polygon style="fill:#fff;" points="285.78,133.225 155.168,263.837 82.025,191.217 111.805,161.96 155.168,204.801 256.001,103.968"/> </g></svg><?php echo $wo['lang']['welcome_']?></h2></div>	            
+			<div class="errors"></div>
+			<?php if ($wo['config']['profile_privacy'] == 1) { ?>
+			<div class="tag_pro_users">
+				<?php echo Wo_LoadPage('welcome/welcome-users-profiles');?>
+			</div>
+			<?php } ?>
+            <div class="input-field">
+              <i><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path fill="currentColor" d="M256 256c52.805 0 96-43.201 96-96s-43.195-96-96-96-96 43.201-96 96 43.195 96 96 96zm0 48c-63.598 0-192 32.402-192 96v48h384v-48c0-63.598-128.402-96-192-96z"/></svg></i>
+              <input name="username" type="text" autocomplete="off" class="inputclass-wel" autofocus required placeholder="<?php echo $wo['lang']['username']?>" />
+            </div>
+            <div class="input-field">
+              <i><svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" viewBox="0 0 24 24"><path fill="currentColor" d="M17,9V7c0-2.8-2.2-5-5-5S7,4.2,7,7v2c-1.7,0-3,1.3-3,3v7c0,1.7,1.3,3,3,3h10c1.7,0,3-1.3,3-3v-7C20,10.3,18.7,9,17,9z M9,7c0-1.7,1.3-3,3-3s3,1.3,3,3v2H9V7z"/></svg></svg></i>
+              <input name="password" type="password" autocomplete="off" class="inputclass-wel" autofocus required placeholder="<?php echo $wo['lang']['password']?>" />
+            </div>
+			<?php if(isset($_GET['type']) && $_GET['type'] == "add_account") { ?>
+				<input name="add_account" type="number" value="1" hidden>
+			<?php } ?>
+			<?php if ($wo['config']['remember_device'] == 1) { ?>
+							<div class="round-check">
+								<input type="checkbox" name="remember_device" id="remember_device" <?php echo ($wo['config']['remember_device'] == 1 ? 'checked' : ''); ?>>
+								<label for="remember_device">
+									<?php echo $wo['lang']['remember_device'] ?>
+								</label>
+								<div class="clear"></div>
+							</div>
+			<?php } ?>
+			<label class="tag_field tag_wel_forgot label-class-welcome">
+				<a href="<?php echo Wo_SeoLink('index.php?link1=forgot-password');?>" title="<?php echo $wo['lang']['forget_password']?>" class="a-svg-forget" data-toggle="tooltip"><svg xmlns="http://www.w3.org/2000/svg" height="22" viewBox="0 0 24 24" width="22"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92c-.5.51-.86.97-1.04 1.69-.08.32-.13.68-.13 1.14h-2v-.5c0-.46.08-.9.22-1.31.2-.58.53-1.1.95-1.52l1.24-1.26c.46-.44.68-1.1.55-1.8-.13-.72-.69-1.33-1.39-1.53-1.11-.31-2.14.32-2.47 1.27-.12.37-.43.65-.82.65h-.3C8.4 9 8 8.44 8.16 7.88c.43-1.47 1.68-2.59 3.23-2.83 1.52-.24 2.97.55 3.87 1.8 1.18 1.63.83 3.38-.19 4.4z"/></svg>
+				<span><?php echo $wo['lang']['forget_password']?></span></a>
+			</label>
+			<?php if(isset($_GET['type']) && $_GET['type'] == "add_account") { ?>
+				<input name="add_account" type="number" value="1" hidden>
+			<?php } ?>
+            <input type="submit" value="<?php echo $wo['lang']['login']?>" id="login" class="btn solid disable_btn btn-welcome tag_wel_btn" />
+			<?php if ($wo['config']['facebookLogin'] != 0 || $wo['config']['googleLogin'] != 0 || $wo['config']['twitterLogin'] != 0 || $wo['config']['linkedinLogin'] != 0 || $wo['config']['VkontakteLogin'] != 0 || $wo['config']['instagramLogin'] != 0 || $wo['config']['qqLogin'] != 0 || $wo['config']['WeChatLogin'] != 0 || $wo['config']['DiscordLogin'] != 0 || $wo['config']['MailruLogin'] != 0) { ?>
+            <p class="social-text"><?php echo $wo['lang']['or']?></p>
+            <div class="social-media">
+			  <?php if($wo['config']['facebookLogin'] != 0): ?>
+              <a href="<?php echo $wo['facebookLoginUrl']?>" class="social-icon"><img width="32" src="<?php echo $wo['config']['theme_url'];?>/img/facebookicon.png"/></a>
+			  <?php endif; ?>
+			  <?php if($wo['config']['twitterLogin'] != 0): ?>
+              <a href="<?php echo $wo['twitterLoginUrl']?>" class="social-icon"><img width="32" src="<?php echo $wo['config']['theme_url'];?>/img/twittericon.png"/></a>
+			  <?php endif; ?>
+			  <?php if($wo['config']['linkedinLogin'] != 0): ?>
+              <a href="<?php echo $wo['linkedInLoginUrl']?>" class="social-icon"><img width="32" src="<?php echo $wo['config']['theme_url'];?>/img/linkedinicon.png"/></a>
+			  <?php endif; ?>
+			  <?php if($wo['config']['VkontakteLogin'] != 0): ?>
+              <a href="<?php echo $wo['VkontakteLoginUrl']?>" class="social-icon"><img width="32" src="<?php echo $wo['config']['theme_url'];?>/img/vkicon.png"/></a>
+			  <?php endif; ?>
+			  <?php if($wo['config']['instagramLogin'] != 0): ?>
+			  <a href="<?php echo $wo['instagramLoginUrl']?>" class="social-icon"><img width="32" src="<?php echo $wo['config']['theme_url'];?>/img/instagramicon.png"/></a>
+			  <?php endif; ?>
+			  <?php if($wo['config']['qqLogin'] != 0): ?>
+			  <a href="<?php echo $wo['QQLoginUrl']?>" class="social-icon"><img width="32" src="<?php echo $wo['config']['theme_url'];?>/img/qqicon.png"/></a>
+			  <?php endif; ?>
+			  <?php if($wo['config']['WeChatLogin'] != 0): ?>
+			  <a href="<?php echo $wo['WeChatLoginUrl']?>" class="social-icon"><img width="32" src="<?php echo $wo['config']['theme_url'];?>/img/wechaticon.png"/></a>
+			  <?php endif; ?>
+			  <?php if($wo['config']['DiscordLogin'] != 0): ?>
+			  <a href="<?php echo $wo['DiscordLoginUrl']?>" class="social-icon"><img width="32" src="<?php echo $wo['config']['theme_url'];?>/img/discordicon.png"/></a>
+			  <?php endif; ?>
+			  <?php if($wo['config']['MailruLogin'] != 0): ?>
+			  <a href="<?php echo $wo['MailruLoginUrl']?>" class="social-icon"><img width="32" src="<?php echo $wo['config']['theme_url'];?>/img/mailruicon.png"/></a>
+			  <?php endif; ?>
+			  <?php if($wo['config']['googleLogin'] != 0): ?>
+			  <a href="<?php echo $wo['googleLoginUrl']?>" class="social-icon"><img width="32" src="<?php echo $wo['config']['theme_url'];?>/img/googleicon.png"/></a>
+                  <?php endif; ?>
+			  <?php if($wo['config']['OkLogin'] != 0): ?>
+			  <a href="<?php echo $wo['OkLoginUrl']?>" class="social-icon"><img width="32" src="<?php echo $wo['config']['theme_url'];?>/img/okicon.png"/></a>
+			  <?php endif; ?>
+            </div>
+			<?php } ?>
+			<?php if (!empty($wo['config']['native_android_messenger_url']) || !empty($wo['config']['native_android_timeline_url']) || !empty($wo['config']['native_ios_messenger_url']) || !empty($wo['config']['native_ios_timeline_url']) || !empty($wo['config']['native_windows_messenger_url'])) { ?>
+					<div class="row_app">
+						<?php if (!empty($wo['config']['native_android_timeline_url']) || !empty($wo['config']['native_ios_timeline_url'])) { ?>
+							<div class="tag_wel_widget_app">
+								<?php if (!empty($wo['config']['native_android_timeline_url'])) { ?>
+									<a href="<?php echo($wo['config']['native_android_timeline_url']) ?>" target="_blank">
+										<img width="130" src="<?php echo $wo['config']['theme_url'];?>/img/google.png"/>
+									</a>
+								<?php } ?>
+								<?php if (!empty($wo['config']['native_ios_timeline_url'])) { ?>
+									<a href="<?php echo($wo['config']['native_ios_timeline_url']) ?>" target="_blank">
+										<img width="130" src="<?php echo $wo['config']['theme_url'];?>/img/apple.png"/>
+									</a>
+								<?php } ?>
+							</div>
+						<?php } ?>
+						<?php if (!empty($wo['config']['native_android_messenger_url']) || !empty($wo['config']['native_ios_messenger_url']) || !empty($wo['config']['native_windows_messenger_url'])) { ?>
+							<div class="tag_wel_widget_app">
+								<?php if (!empty($wo['config']['native_android_messenger_url'])) { ?>
+									<a href="<?php echo($wo['config']['native_android_messenger_url']) ?>" target="_blank">
+										<img width="130" src="<?php echo $wo['config']['theme_url'];?>/img/google.png"/>
+									</a>
+								<?php } ?>
+								<?php if (!empty($wo['config']['native_ios_messenger_url'])) { ?>
+									<a  href="<?php echo($wo['config']['native_ios_messenger_url']) ?>" target="_blank">
+										<img width="130" src="<?php echo $wo['config']['theme_url'];?>/img/apple.png"/>
+									</a>
+								<?php } ?>
+								<?php if (!empty($wo['config']['native_windows_messenger_url'])) { ?>
+									<a href="<?php echo($wo['config']['native_windows_messenger_url']) ?>" target="_blank">
+										<img width="130" src="<?php echo $wo['config']['theme_url'];?>/img/microsoft.png"/>
+									</a>
+								<?php } ?>
+							</div>
+						<?php } ?>
+					</div>
+			<?php } ?>
+          </form>
+		  <form id="register" method="post" class="sign-up-form form-class">
+			<h2 class="title"><?php echo $wo['lang']['sign_up']?></h2>
+			  <div class="valign tag_auth_animation d-none register_auth"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 367.805 367.805" xml:space="preserve"> <g> <path style="fill:#3BB54A;" d="M183.903,0.001c101.566,0,183.902,82.336,183.902,183.902s-82.336,183.902-183.902,183.902 S0.001,285.469,0.001,183.903l0,0C-0.288,82.625,81.579,0.29,182.856,0.001C183.205,0,183.554,0,183.903,0.001z"/> <polygon style="fill:#fff;" points="285.78,133.225 155.168,263.837 82.025,191.217 111.805,161.96 155.168,204.801 256.001,103.968"/> </g></svg>Welcome!</div>
+				<div class="errors_2"></div>
+				
+						<?php if ($wo['config']['auto_username'] == 1) { ?>
+						<div class="input-field input-field_reg">
+						<i><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path fill="currentColor" d="M256 256c52.805 0 96-43.201 96-96s-43.195-96-96-96-96 43.201-96 96 43.195 96 96 96zm0 48c-63.598 0-192 32.402-192 96v48h384v-48c0-63.598-128.402-96-192-96z"/></svg></i>
+							<input name="first_name" type="text" autocomplete="off" class="inputclass-wel" placeholder="<?php echo $wo['lang']['first_name']?>" autofocus>
+						</div>
+						<div class="input-field input-field_reg">
+						<i><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path fill="currentColor" d="M256 256c52.805 0 96-43.201 96-96s-43.195-96-96-96-96 43.201-96 96 43.195 96 96 96zm0 48c-63.598 0-192 32.402-192 96v48h384v-48c0-63.598-128.402-96-192-96z"/></svg></i>
+							<input name="last_name" type="text" autocomplete="off" class="inputclass-wel" placeholder="<?php echo $wo['lang']['last_name']?>" autofocus>
+						</div>
+					<?php }else{ ?>
+				
+				
+				
+			  <div class="input-field input-field_reg">
+				<i><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path fill="currentColor" d="M256 256c52.805 0 96-43.201 96-96s-43.195-96-96-96-96 43.201-96 96 43.195 96 96 96zm0 48c-63.598 0-192 32.402-192 96v48h384v-48c0-63.598-128.402-96-192-96z"/></svg></i>
+				<input name="username" type="text" autocomplete="off" class="inputclass-wel" placeholder="<?php echo $wo['lang']['username']; ?>" autofocus required>
+			  </div>
+			  <?php } ?>
+			  <div class="input-field input-field_reg">
+				<i><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="currentColor"  d="M40 8h-32c-2.21 0-3.98 1.79-3.98 4l-.02 24c0 2.21 1.79 4 4 4h32c2.21 0 4-1.79 4-4v-24c0-2.21-1.79-4-4-4zm0 8l-16 10-16-10v-4l16 10 16-10v4z"/><path fill="none" d="M0 0h48v48h-48z"/></svg></i>
+				<input name="email" type="email" autocomplete="off" class="inputclass-wel" placeholder="<?php echo $wo['lang']['email']; ?>" required>
+			  </div>
+			  <?php if($wo['config']['sms_or_email'] == 'sms') {?>
+						<div class="input-field input-field_reg">
+						<i><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><path fill="currentColor" d="M31 2H15c-2.76 0-5 2.24-5 5v34c0 2.76 2.24 5 5 5h16c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5zm-8 42c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm9-8H14V8h18v28z"/><path fill="none" d="M0 0h48v48H0z"/></svg></i>
+							<input name="phone_num" type="tel" autocomplete="off" class="inputclass-wel" placeholder="<?php echo $wo['lang']['phone_num_ex']?>" required>
+						</div>
+					<?php } ?>
+			  <div class="input-field input-field_reg">
+				<i><svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" viewBox="0 0 24 24"><path fill="currentColor" d="M17,9V7c0-2.8-2.2-5-5-5S7,4.2,7,7v2c-1.7,0-3,1.3-3,3v7c0,1.7,1.3,3,3,3h10c1.7,0,3-1.3,3-3v-7C20,10.3,18.7,9,17,9z M9,7c0-1.7,1.3-3,3-3s3,1.3,3,3v2H9V7z"/></svg></svg></i>
+				<input name="password" type="password" id="password" class="inputclass-wel" autocomplete="off" placeholder="<?php echo $wo['lang']['password']; ?>" required>
+			  </div>
+			  <?php if ($wo['config']['password_complexity_system'] == 1) { ?>
+						<ul class="list-unstyled helper-text">
+							<li class="length"><?php echo $wo['lang']['least_characters']; ?></li>
+							<li class="lowercase"><?php echo $wo['lang']['contain_lowercase']; ?></li>
+							<li class="uppercase"><?php echo $wo['lang']['contain_uppercase']; ?></li>
+							<li class="special"><?php echo $wo['lang']['number_special']; ?></li>
+						</ul>
+					<?php } ?>
+			  <div class="input-field input-field_reg">
+				<i><svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" viewBox="0 0 24 24"><path fill="currentColor" d="M17,9V7c0-2.8-2.2-5-5-5S7,4.2,7,7v2c-1.7,0-3,1.3-3,3v7c0,1.7,1.3,3,3,3h10c1.7,0,3-1.3,3-3v-7C20,10.3,18.7,9,17,9z M9,7c0-1.7,1.3-3,3-3s3,1.3,3,3v2H9V7z"/></svg></svg></i>
+				<input name="confirm_password" type="password" class="inputclass-wel" autocomplete="off" placeholder="<?php echo $wo['lang']['confirm_password']; ?>" required>
+			  </div>
+			  <?php 
+				if (!empty($fields) && count($fields) > 0) {
+						foreach ($fields as $key => $wo['field']) {
+						echo Wo_LoadPage('welcome/fields');
+					}
+				}
+			  ?>
+		    <div class="input-field input-field_reg">
+			<i><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="mdi-gender-male-female" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M17.58,4H14V2H21V9H19V5.41L15.17,9.24C15.69,10.03 16,11 16,12C16,14.42 14.28,16.44 12,16.9V19H14V21H12V23H10V21H8V19H10V16.9C7.72,16.44 6,14.42 6,12A5,5 0 0,1 11,7C12,7 12.96,7.3 13.75,7.83L17.58,4M11,9A3,3 0 0,0 8,12A3,3 0 0,0 11,15A3,3 0 0,0 14,12A3,3 0 0,0 11,9Z" /></svg></i>
+			<select name="gender" id="gender">
+				<?php foreach ($wo['genders'] as $key => $gender) { ?>
+					<option value="<?php echo($key) ?>"><?php echo $gender; ?></option>
+				<?php } ?>
+			</select>
+			</div>
+			<?php if($wo['config']['reCaptcha'] == 1) {?>
+			  <div class="form-group">
+				<div class="g-recaptcha" data-sitekey="<?php echo $wo['config']['reCaptchaKey']?>"></div>
+			  </div>
+			<?php } ?>
+			<?php if(!empty( $_GET['last_url'])){?>
+			  <div><input type="hidden" name="last_url" value="<?php echo urldecode(Wo_Secure($_GET['last_url']));?>"></div>
+			<?php } ?>
+			<div class="form-group1 form-check1">
+				<input type="checkbox" class="form-check-input" name="accept_terms" id="accept_terms" onchange="activateButton(this)">
+				<label class="form-check-label label-class-welcome" for="accept_terms"><?php echo $wo['lang']['terms_agreement'] ?> <a href="<?php echo Wo_SeoLink('index.php?link1=terms&type=terms');?>"><?php echo $wo['lang']['terms_of_use'] ?></a> & <a href="<?php echo Wo_SeoLink('index.php?link1=terms&type=privacy-policy');?>"><?php echo $wo['lang']['privacy_policy'] ?></a></label>
+			</div>
+		    <input type="submit" value="<?php echo $wo['lang']['lets_go']?>" id="sign_submit" class="btn solid disable_btn tag_wel_btn btn-welcome" disabled />	  
+         </form>
+        </div>
+      </div>
+
+      <div class="panels-container">
+        <div class="panel left-panel">
+          <div class="content">
+            <h3><?php echo $wo['lang']['welcome_connect_text']?></h3>
+            <button class="btn transparent btn-welcome" id="sign-up-btn" id="sign-up-btn">
+              <?php echo $wo['lang']['register']?>
+            </button>
+          </div>
+          <img src="<?php echo $wo['config']['theme_url']; ?>/img/log.svg" class="image" alt="" />
+        </div>
+        <div class="panel right-panel">
+          <div class="content">
+            <h3><?php echo $wo['lang']['welcome_share_text']?></h3>
+            <button class="btn transparent btn-welcome" id="sign-in-btn">
+              <?php echo $wo['lang']['login']?>
+            </button>
+          </div>
+          <img src="<?php echo $wo['config']['theme_url']; ?>/img/register.svg" class="image" alt="" />
+        </div>
+      </div>
+	  <div class="tag_wel_bottommm">
+		<?php echo Wo_LoadPage('footer/welcome');?>
+	</div>
+</div>
+
+
+<section class="wm-marketing" id="wm-marketing">
+  <div class="wm-marketing__container">
+    <div class="wm-lang-switch" role="tablist" aria-label="Language switcher">
+      <button type="button" class="wm-lang-btn is-active" data-lang="ua">Українська</button>
+      <button type="button" class="wm-lang-btn" data-lang="en">English</button>
+      <button type="button" class="wm-lang-btn" data-lang="ru">Русский</button>
+    </div>
+    <div id="wm-marketing-content"></div>
+  </div>
+</section>
+
+<section class="wm-marketing wm-marketing--light" id="wm-apps">
+  <div class="wm-marketing__container">
+    <div class="wm-download-grid">
+      <a href="https://worldmates.club/sources-app/worldmates-latest.apk" class="wm-download-card wm-apk-link" download="worldmates-latest.apk">
+        <span class="wm-dl-icon">📱</span>
+        <strong>Android APK</strong>
+        <span class="wm-dl-sub">Beta &middot; Free</span>
+      </a>
+      <?php if(!empty($wo['config']['native_windows_messenger_url'])): ?>
+      <a href="<?php echo htmlspecialchars($wo['config']['native_windows_messenger_url']); ?>" class="wm-download-card" target="_blank">
+        <span class="wm-dl-icon">🪟</span>
+        <strong>Windows</strong>
+        <span class="wm-dl-sub">Desktop client</span>
+      </a>
+      <?php endif; ?>
+      <a href="<?php echo $wo['config']['site_url']; ?>" class="wm-download-card">
+        <span class="wm-dl-icon">🌐</span>
+        <strong>Web</strong>
+        <span class="wm-dl-sub">No install</span>
+      </a>
+    </div>
+    <div class="wm-doc-links" style="margin-top:20px">
+      <a href="<?php echo Wo_SeoLink('index.php?link1=terms&type=terms'); ?>" class="wm-doc-card" target="_blank"><span>📋</span> Terms / Умови / Условия</a>
+      <a href="<?php echo Wo_SeoLink('index.php?link1=terms&type=privacy-policy'); ?>" class="wm-doc-card" target="_blank"><span>🔒</span> Privacy / Конфіденційність</a>
+      <a href="<?php echo Wo_SeoLink('index.php?link1=terms&type=cookies-policy'); ?>" class="wm-doc-card" target="_blank"><span>🍪</span> Cookies</a>
+      <a href="mailto:support@worldmates.club" class="wm-doc-card"><span>✉️</span> support@worldmates.club</a>
+    </div>
+  </div>
+</section>
+
+<script>
+var WM = {
+  site: "<?php echo $wo['config']['site_url']; ?>",
+  register: "<?php echo Wo_SeoLink('index.php?link1=register'); ?>",
+  terms: "<?php echo Wo_SeoLink('index.php?link1=terms&type=terms'); ?>",
+  privacy: "<?php echo Wo_SeoLink('index.php?link1=terms&type=privacy-policy'); ?>",
+  cookies: "<?php echo Wo_SeoLink('index.php?link1=terms&type=cookies-policy'); ?>",
+  winUrl: "<?php echo !empty($wo['config']['native_windows_messenger_url']) ? htmlspecialchars($wo['config']['native_windows_messenger_url']) : ''; ?>"
+};
+</script>
+<script>
+(function($) {
+	$.fn.visible = function(partial) {
+		var $t            = $(this),
+          $w            = $(window),
+          viewTop       = $w.scrollTop(),
+          viewBottom    = viewTop + $w.height(),
+          _top          = $t.offset().top,
+          _bottom       = _top + $t.height(),
+          compareTop    = partial === true ? _bottom : _top,
+          compareBottom = partial === true ? _top : _bottom;
+		return ((compareBottom <= viewBottom) && (compareTop >= viewTop));
+	};
+})(jQuery);
+
+const sign_in_btn = document.querySelector("#sign-in-btn");
+const sign_up_btn = document.querySelector("#sign-up-btn");
+const container = document.querySelector(".container");
+
+sign_up_btn.addEventListener("click", () => {
+  container.classList.add("sign-up-mode");
+});
+
+sign_in_btn.addEventListener("click", () => {
+  container.classList.remove("sign-up-mode");
+});
+
+	
+var win = $(window);
+var allTrends = $(".tag_stup_trend");
+
+allTrends.each(function(i, el) {
+	var el = $(el);
+	if (el.visible(true)) {
+		el.addClass("already-visible"); 
+	} 
+});
+
+win.scroll(function(event) {
+	allTrends.each(function(i, el) {
+		var el = $(el);
+		if (el.visible(true)) {
+			el.addClass("come-in"); 
+		} 
+	});
+});
+
+$(function() {
+
+const wmMarketingData = {
+  ua: {
+    html: `
+      <section class="wm-hero"><span class="wm-badge">🇺​A Android 2.0.0 Production · Windows 0.8.4 Beta · Lifetime Premium для beta-тестерів</span><h1>WorldMates — месенджер з українськими серверами</h1><p>Android 2.0 вже у Production. Голосові повідомлення, Hands-free режим, E2E шифрування, 16 ботів, вбудований фоторедактор та AI від Google — всі функції безкоштовно.</p><div class="wm-cta-row"><a href="https://worldmates.club/sources-app/worldmates-latest.apk" class="wm-cta wm-cta--primary wm-apk-link" download="worldmates-latest.apk">📱 Android 2.0.0</a>${WM.winUrl ? '<a href="' + WM.winUrl + '" class="wm-cta wm-cta--ghost" target="_blank">🪟 Windows 0.8.4</a>' : ''}<a href="${WM.register}" class="wm-cta wm-cta--ghost">Стати beta-тестером</a><a href="${WM.site}" class="wm-cta wm-cta--ghost">Спробувати Web</a></div></section>
+      <section class="wm-grid wm-features" id="features"><h2>Переваги</h2><article><h3>🔒 Безпека та приватність</h3><ul><li><strong>End-to-end шифрування</strong> для приватних чатів — реалізовано повністю</li><li><strong>AES-256-GCM</strong> для медіафайлів (військовий стандарт)</li><li><strong>Двофакторна аутентифікація</strong> (TOTP / Google Authenticator)</li><li><strong>Самознищувані повідомлення</strong> та блокування чатів (PIN/біометрія)</li></ul></article><article><h3>🎤 Голос і Hands-free</h3><ul><li><strong>Голосові повідомлення</strong> — запис та відтворення</li><li><strong>Hands-free режим</strong> — спілкуйся голосом без торкання телефону</li><li><strong>Аудіо та відеодзвінки</strong> 1:1 і групові</li><li>Переключення на гучний зв'язок в один дотик</li></ul></article><article><h3>🤖 16 ботів + Відкритий API</h3><ul><li><strong>Wally</strong> — маскот-бот вітає нових користувачів</li><li><strong>QuizBot, PollBot, JokesBot</strong> та інші вбудовані боти</li><li><strong>Відкритий API</strong> для підключення сторонніх ботів</li><li>Міні-застосунки через WebView всередині чатів</li></ul></article><article><h3>🧠 AI без підписки</h3><ul><li><strong>Gemini 2.5 Flash</strong> від Google — безкоштовно для всіх</li><li><strong>Суммаризація чатів</strong> — миттєвий огляд довгих переписок</li><li><strong>Переклад повідомлень</strong> на льоту</li><li>Без Premium, без підписки</li></ul></article><article><h3>📸 Медіа та фоторедактор</h3><ul><li><strong>Вбудований фоторедактор</strong> в Android версії</li><li>100+ стікерів у форматі Lottie (анімовані, 🇺🇦)</li><li>Шеринг медіа, документів, геолокації</li><li>Автостиснення медіа — праця навіть на 3G</li></ul></article><article><h3>🎵 Музика та розваги</h3><ul><li><strong>Вбудований музичний плеєр</strong> з фоновим відтворенням</li><li>Керування з <strong>екрана блокування</strong></li><li>Швидкість відтворення 0.5x – 2x</li><li>Еквалайзер та режим вечірки</li></ul></article></section>
+      <section class="wm-section" id="comparison"><h2>Чим WorldMates кращий?</h2><div class="wm-table-wrap"><table><thead><tr><th>Функція</th><th>WorldMates</th><th>Telegram</th><th>Viber</th><th>WhatsApp</th></tr></thead><tbody><tr><td>🇺🇦 Українські сервери</td><td>✅ Так</td><td>❌ Ні</td><td>❌ Ні</td><td>❌ Ні</td></tr><tr><td>🔒 E2E шифрування</td><td>✅ Реалізовано</td><td>⚠️ Опціонально</td><td>✅ Так</td><td>✅ Так</td></tr><tr><td>🎤 Голосові повідомлення</td><td>✅ Так</td><td>✅ Так</td><td>✅ Так</td><td>✅ Так</td></tr><tr><td>🎙️ Hands-free режим</td><td>✅ Унікально</td><td>❌ Ні</td><td>❌ Ні</td><td>❌ Ні</td></tr><tr><td>🤖 Відкритий API ботів</td><td>✅ Так</td><td>✅ Так</td><td>❌ Ні</td><td>❌ Ні</td></tr><tr><td>📸 Вбудований фоторедактор</td><td>✅ Android</td><td>❌ Ні</td><td>❌ Ні</td><td>❌ Ні</td></tr><tr><td>🧠 AI безкоштовно</td><td>✅ Gemini 2.5</td><td>⚠️ Premium</td><td>❌ Ні</td><td>❌ Ні</td></tr><tr><td>🎵 Музичний плеєр</td><td>✅ Вбудований</td><td>❌ Ні</td><td>❌ Ні</td><td>❌ Ні</td></tr><tr><td>📱 Соцмережа + Месенджер</td><td>✅ Так</td><td>❌ Ні</td><td>❌ Ні</td><td>❌ Ні</td></tr></tbody></table></div></section>
+      <section class="wm-grid wm-two-cols" id="tech-specs"><h2>Під капотом</h2><article><h3>Android 2.0.0 (Production)</h3><ul><li>Kotlin + Jetpack Compose</li><li>Голосові повідомлення + Hands-free режим</li><li>Вбудований фоторедактор</li><li>E2E шифрування реалізовано повністю</li><li>16 ботів + відкритий API</li></ul></article><article><h3>Windows 0.8.4 (Beta)</h3><ul><li>Electron + React + TypeScript</li><li>Нативні сповіщення Windows</li><li>Автооновлення</li><li>Трей-іконка, офлайн-черга повідомлень</li></ul></article><article><h3>Сервери в Україні</h3><ul><li>Intel Xeon E5-2697v4 ×2 + 128 GB DDR4</li><li>12 TB HDD + 2 TB NVMe для БД</li><li>2 датацентри — Дніпро та Київ</li><li>HAProxy + TLS 1.3 + DDoS-захист</li></ul></article><article><h3>Infrastructure</h3><ul><li>AES-256-GCM + E2E + 2FA</li><li>Cross-city реплікація</li><li>98.5% uptime SLA</li><li>WebSockets + Real-time</li></ul></article></section>
+      <section class="wm-section" id="about"><h2>Чому я створив WorldMates</h2><p>Мене звати Олександр, я керівник IT-відділу наукового інституту з Дніпра. Після початку війни стало очевидно, наскільки ми залежні від іноземних комунікаційних платформ. Маючи 20 років досвіду в IT та власний датацентр, я вирішив створити українську платформу під нашим контролем.</p><p>Я вклав 500,000+ грн власних коштів у обладнання та розробку. WorldMates — це мій внесок у технологічне майбутнє України.</p><p><strong>Олександр, Founder &amp; Developer</strong> · support@worldmates.club · @dncdante</p></section>
+      <section class="wm-grid wm-three-cols" id="pricing"><h2>Ціни</h2><article><h3>FREE</h3><p class="price">₴0 / назавжди</p><ul><li>Всі базові функції месенджера</li><li>AI Gemini 2.5 (безкоштовно)</li><li>Голосові повідомлення та дзвінки</li><li>16 ботів + API</li><li>2 ГБ хмарного сховища</li></ul></article><article><h3>PREMIUM</h3><p class="price">₴99 / місяць</p><ul><li>50 ГБ хмарного сховища</li><li>Всі преміум-стікери</li><li>Без реклами</li><li>Пріоритетна підтримка</li></ul></article><article><h3>BUSINESS</h3><p class="price">₴199 / користувач / місяць</p><ul><li>Корпоративне управління</li><li>Логи та аналітика</li><li>API та інтеграції</li><li>SLA 99.9%</li></ul></article></section>
+      <section class="wm-section" id="faq"><h2>FAQ</h2><details><summary>Чи безпечний WorldMates?</summary><p>Так. End-to-end шифрування для приватних чатів реалізовано повністю. Також є AES-256-GCM для медіа та двофакторна автентифікація.</p></details><details><summary>Де зберігаються дані?</summary><p>На серверах у Дніпрі та Києві. Дані не залишають Україну.</p></details><details><summary>Що таке Hands-free режим?</summary><p>Особливий режим голосового спілкування — надсилайте та отримуйте голосові повідомлення командою голосом без торкання телефону.</p></details><details><summary>Чи є iOS версія?</summary><p>Зараз доступні Android 2.0.0 (Production) та Windows 0.8.4 Beta. iOS у розробці.</p></details></section>
+      <section class="wm-final-cta"><h2>Будуємо разом 💙💛</h2><p>WorldMates — крок до технологічної незалежності України. Приєднуйтесь до beta-тестування!</p><div class="wm-cta-row"><a href="${WM.register}" class="wm-cta wm-cta--primary">Приєднатися до Beta</a><a href="${WM.site}" class="wm-cta wm-cta--ghost">Спробувати Web</a></div></section>
+    `
+  },
+  en: {
+    html: `
+      <section class="wm-hero"><span class="wm-badge">🇺​A Android 2.0.0 Production · Windows 0.8.4 Beta · Lifetime Premium for beta testers</span><h1>WorldMates — a Ukrainian messenger with servers in Ukraine</h1><p>Android 2.0 is in Production. Voice messages, Hands-free mode, E2E encryption, 16 bots, built-in photo editor, and free AI — all features included at no cost.</p><div class="wm-cta-row"><a href="https://worldmates.club/sources-app/worldmates-latest.apk" class="wm-cta wm-cta--primary wm-apk-link" download="worldmates-latest.apk">📱 Android 2.0.0</a>${WM.winUrl ? '<a href="' + WM.winUrl + '" class="wm-cta wm-cta--ghost" target="_blank">🪟 Windows 0.8.4</a>' : ''}<a href="${WM.register}" class="wm-cta wm-cta--ghost">Join beta testing</a><a href="${WM.site}" class="wm-cta wm-cta--ghost">Try Web</a></div></section>
+      <section class="wm-grid wm-features" id="features"><h2>Key Features</h2><article><h3>🔒 Security &amp; Privacy</h3><ul><li><strong>End-to-end encryption</strong> for private chats — fully implemented</li><li><strong>AES-256-GCM</strong> for media files (military-grade)</li><li><strong>Two-factor authentication</strong> (TOTP / Google Authenticator)</li><li><strong>Self-destructing messages</strong> and chat lock (PIN / biometrics)</li></ul></article><article><h3>🎤 Voice &amp; Hands-free</h3><ul><li><strong>Voice messages</strong> — record and play back</li><li><strong>Hands-free mode</strong> — talk without touching your phone</li><li><strong>Audio and video calls</strong> 1:1 and group</li><li>One-tap speakerphone switching</li></ul></article><article><h3>🤖 16 Bots + Open API</h3><ul><li><strong>Wally</strong> — mascot bot that greets every new user</li><li><strong>QuizBot, PollBot, JokesBot</strong> and more built-in</li><li><strong>Open API</strong> for connecting third-party bots</li><li>Mini-apps via WebView inside chats</li></ul></article><article><h3>🧠 AI for Free</h3><ul><li><strong>Gemini 2.5 Flash</strong> by Google — free for everyone</li><li><strong>Chat summarization</strong> — instant overview of long threads</li><li><strong>Message translation</strong> on the fly</li><li>No Premium, no subscription needed</li></ul></article><article><h3>📸 Media &amp; Photo Editor</h3><ul><li><strong>Built-in photo editor</strong> in the Android app</li><li>100+ Lottie animated stickers (including 🇺🇦 Ukrainian)</li><li>Share media, documents, and location</li><li>Auto-compression — works even on 3G</li></ul></article><article><h3>🎵 Music &amp; Entertainment</h3><ul><li><strong>Built-in music player</strong> with background playback</li><li>Lock screen controls</li><li>Playback speed 0.5x – 2x</li><li>Equalizer and party mode</li></ul></article></section>
+      <section class="wm-section" id="comparison"><h2>Why WorldMates?</h2><div class="wm-table-wrap"><table><thead><tr><th>Feature</th><th>WorldMates</th><th>Telegram</th><th>Viber</th><th>WhatsApp</th></tr></thead><tbody><tr><td>🇺🇦 Ukrainian servers</td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td><td>❌ No</td></tr><tr><td>🔒 E2E encryption</td><td>✅ Implemented</td><td>⚠️ Optional</td><td>✅ Yes</td><td>✅ Yes</td></tr><tr><td>🎤 Voice messages</td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes</td><td>✅ Yes</td></tr><tr><td>🎙️ Hands-free mode</td><td>✅ Unique</td><td>❌ No</td><td>❌ No</td><td>❌ No</td></tr><tr><td>🤖 Open bot API</td><td>✅ Yes</td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td></tr><tr><td>📸 Built-in photo editor</td><td>✅ Android</td><td>❌ No</td><td>❌ No</td><td>❌ No</td></tr><tr><td>🧠 Free AI</td><td>✅ Gemini 2.5</td><td>⚠️ Premium</td><td>❌ No</td><td>❌ No</td></tr><tr><td>🎵 Music player</td><td>✅ Built-in</td><td>❌ No</td><td>❌ No</td><td>❌ No</td></tr><tr><td>📱 Social + Messenger</td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td><td>❌ No</td></tr></tbody></table></div></section>
+      <section class="wm-grid wm-two-cols" id="tech-specs"><h2>Under the Hood</h2><article><h3>Android 2.0.0 (Production)</h3><ul><li>Kotlin + Jetpack Compose</li><li>Voice messages + Hands-free mode</li><li>Built-in photo editor</li><li>E2E encryption fully implemented</li><li>16 bots + open API</li></ul></article><article><h3>Windows 0.8.4 (Beta)</h3><ul><li>Electron + React + TypeScript</li><li>Native Windows notifications</li><li>Auto-update support</li><li>System tray icon, offline message queue</li></ul></article><article><h3>Servers in Ukraine</h3><ul><li>Intel Xeon E5-2697v4 x2 + 128 GB DDR4</li><li>12 TB HDD + 2 TB NVMe for databases</li><li>2 data centers — Dnipro and Kyiv</li><li>HAProxy + TLS 1.3 + DDoS protection</li></ul></article><article><h3>Infrastructure</h3><ul><li>AES-256-GCM + E2E + 2FA</li><li>Cross-city replication</li><li>98.5% uptime SLA</li><li>WebSockets + Real-time messaging</li></ul></article></section>
+      <section class="wm-section" id="about"><h2>Why I Built WorldMates</h2><p>My name is Oleksandr. I lead the IT department of a research institute in Dnipro, Ukraine. After the war started, it became clear how dependent we are on foreign communication platforms. With 20 years of IT experience and my own data center, I decided to build a Ukrainian platform under Ukrainian control.</p><p>I invested over UAH 500,000 of personal funds into hardware and development. WorldMates is my contribution to Ukraine's technological future.</p><p><strong>Oleksandr, Founder &amp; Developer</strong> · support@worldmates.club · @dncdante</p></section>
+      <section class="wm-grid wm-three-cols" id="pricing"><h2>Pricing</h2><article><h3>FREE</h3><p class="price">₴0 / forever</p><ul><li>All core messenger features</li><li>AI Gemini 2.5 (free)</li><li>Voice messages and calls</li><li>16 bots + API</li><li>2 GB cloud storage</li></ul></article><article><h3>PREMIUM</h3><p class="price">₴99 / month</p><ul><li>50 GB cloud storage</li><li>All premium stickers</li><li>No ads</li><li>Priority support</li></ul></article><article><h3>BUSINESS</h3><p class="price">₴199 / user / month</p><ul><li>Enterprise management</li><li>Logs and analytics</li><li>API and integrations</li><li>SLA 99.9%</li></ul></article></section>
+      <section class="wm-section" id="faq"><h2>FAQ</h2><details><summary>Is WorldMates secure?</summary><p>Yes. End-to-end encryption for private chats is fully implemented. We also use AES-256-GCM for media and two-factor authentication.</p></details><details><summary>Where is my data stored?</summary><p>On servers in Dnipro and Kyiv. Data never leaves Ukraine.</p></details><details><summary>What is Hands-free mode?</summary><p>A special voice communication mode — send and receive voice messages by voice command without touching your phone.</p></details><details><summary>Is there an iOS app?</summary><p>Android 2.0.0 (Production) and Windows 0.8.4 Beta are available now. iOS is in development.</p></details></section>
+      <section class="wm-final-cta"><h2>Let's build it together 💙💛</h2><p>WorldMates is a step toward Ukraine's technological independence. Join the beta!</p><div class="wm-cta-row"><a href="${WM.register}" class="wm-cta wm-cta--primary">Join beta</a><a href="${WM.site}" class="wm-cta wm-cta--ghost">Try Web</a></div></section>
+    `
+  },
+  ru: {
+    html: `
+      <section class="wm-hero"><span class="wm-badge">🇺​A Android 2.0.0 Production · Windows 0.8.4 Beta · Lifetime Premium для beta-тестеров</span><h1>WorldMates — украинский мессенджер с серверами в Украине</h1><p>Android 2.0 уже в Production. Голосовые сообщения, Hands-free режим, E2E шифрование, 16 ботов, встроенный фоторедактор и бесплатный AI от Google — все функции бесплатно.</p><div class="wm-cta-row"><a href="https://worldmates.club/sources-app/worldmates-latest.apk" class="wm-cta wm-cta--primary wm-apk-link" download="worldmates-latest.apk">📱 Android 2.0.0</a>${WM.winUrl ? '<a href="' + WM.winUrl + '" class="wm-cta wm-cta--ghost" target="_blank">🪟 Windows 0.8.4</a>' : ''}<a href="${WM.register}" class="wm-cta wm-cta--ghost">Стать beta-тестером</a><a href="${WM.site}" class="wm-cta wm-cta--ghost">Попробовать Web</a></div></section>
+      <section class="wm-grid wm-features" id="features"><h2>Преимущества</h2><article><h3>🔒 Безопасность и приватность</h3><ul><li><strong>End-to-end шифрование</strong> для приватных чатов — реализовано полностью</li><li><strong>AES-256-GCM</strong> для медиафайлов (военный стандарт)</li><li><strong>Двухфакторная аутентификация</strong> (TOTP / Google Authenticator)</li><li><strong>Самоуничтожающиеся сообщения</strong> и блокировка чатов (PIN/биометрия)</li></ul></article><article><h3>🎤 Голос и Hands-free</h3><ul><li><strong>Голосовые сообщения</strong> — запись и воспроизведение</li><li><strong>Hands-free режим</strong> — общение голосом без прикосновений</li><li><strong>Аудио и видеозвонки</strong> 1:1 и групповые</li><li>Переключение на громкую связь в одно касание</li></ul></article><article><h3>🤖 16 ботов + Открытый API</h3><ul><li><strong>Wally</strong> — маскот-бот приветствует новых пользователей</li><li><strong>QuizBot, PollBot, JokesBot</strong> и другие встроенные боты</li><li><strong>Открытый API</strong> для подключения сторонних ботов</li><li>Мини-приложения через WebView внутри чатов</li></ul></article><article><h3>🧠 AI без подписки</h3><ul><li><strong>Gemini 2.5 Flash</strong> от Google — бесплатно для всех</li><li><strong>Суммаризация чатов</strong> — мгновенный обзор длинных переписок</li><li><strong>Перевод сообщений</strong> в реальном времени</li><li>Без Premium, без подписки</li></ul></article><article><h3>📸 Медиа и фоторедактор</h3><ul><li><strong>Встроенный фоторедактор</strong> в Android-версии</li><li>100+ стикеров в формате Lottie (анимированные, 🇺🇦)</li><li>Шеринг медиа, документов, геолокации</li><li>Автосжатие — работает даже на 3G</li></ul></article><article><h3>🎵 Музыка и развлечения</h3><ul><li><strong>Встроенный музыкальный плеер</strong> с фоновым воспроизведением</li><li>Управление с <strong>экрана блокировки</strong></li><li>Скорость воспроизведения 0.5x – 2x</li><li>Эквалайзер и режим вечеринки</li></ul></article></section>
+      <section class="wm-section" id="comparison"><h2>Чем WorldMates лучше?</h2><div class="wm-table-wrap"><table><thead><tr><th>Функция</th><th>WorldMates</th><th>Telegram</th><th>Viber</th><th>WhatsApp</th></tr></thead><tbody><tr><td>🇺🇦 Украинские серверы</td><td>✅ Да</td><td>❌ Нет</td><td>❌ Нет</td><td>❌ Нет</td></tr><tr><td>🔒 E2E шифрование</td><td>✅ Реализовано</td><td>⚠️ Опционально</td><td>✅ Да</td><td>✅ Да</td></tr><tr><td>🎤 Голосовые сообщения</td><td>✅ Да</td><td>✅ Да</td><td>✅ Да</td><td>✅ Да</td></tr><tr><td>🎙️ Hands-free режим</td><td>✅ Уникально</td><td>❌ Нет</td><td>❌ Нет</td><td>❌ Нет</td></tr><tr><td>🤖 Открытый API ботов</td><td>✅ Да</td><td>✅ Да</td><td>❌ Нет</td><td>❌ Нет</td></tr><tr><td>📸 Встроенный фоторедактор</td><td>✅ Android</td><td>❌ Нет</td><td>❌ Нет</td><td>❌ Нет</td></tr><tr><td>🧠 AI бесплатно</td><td>✅ Gemini 2.5</td><td>⚠️ Premium</td><td>❌ Нет</td><td>❌ Нет</td></tr><tr><td>🎵 Музыкальный плеер</td><td>✅ Встроенный</td><td>❌ Нет</td><td>❌ Нет</td><td>❌ Нет</td></tr><tr><td>📱 Соцсеть + Мессенджер</td><td>✅ Да</td><td>❌ Нет</td><td>❌ Нет</td><td>❌ Нет</td></tr></tbody></table></div></section>
+      <section class="wm-grid wm-two-cols" id="tech-specs"><h2>Техническая база</h2><article><h3>Android 2.0.0 (Production)</h3><ul><li>Kotlin + Jetpack Compose</li><li>Голосовые сообщения + Hands-free режим</li><li>Встроенный фоторедактор</li><li>E2E шифрование реализовано полностью</li><li>16 ботов + открытый API</li></ul></article><article><h3>Windows 0.8.4 (Beta)</h3><ul><li>Electron + React + TypeScript</li><li>Нативные уведомления Windows</li><li>Автообновление</li><li>Иконка в трее, офлайн-очередь сообщений</li></ul></article><article><h3>Серверы в Украине</h3><ul><li>Intel Xeon E5-2697v4 x2 + 128 GB DDR4</li><li>12 TB HDD + 2 TB NVMe для БД</li><li>2 датацентра — Днепр и Киев</li><li>HAProxy + TLS 1.3 + DDoS-защита</li></ul></article><article><h3>Infrastructure</h3><ul><li>AES-256-GCM + E2E + 2FA</li><li>Cross-city репликация</li><li>98.5% uptime SLA</li><li>WebSockets + Real-time</li></ul></article></section>
+      <section class="wm-section" id="about"><h2>Почему я создал WorldMates</h2><p>Меня зовут Александр, я руководитель IT-отдела научного института из Днепра. После начала войны стало очевидно, насколько мы зависим от зарубежных коммуникационных платформ. Имея 20 лет опыта в IT и собственный датацентр, я решил создать украинскую платформу под нашим контролем.</p><p>Я вложил более 500 000 грн личных средств в оборудование и разработку. WorldMates — это мой вклад в технологическое будущее Украины.</p><p><strong>Александр, Founder &amp; Developer</strong> · support@worldmates.club · @dncdante</p></section>
+      <section class="wm-grid wm-three-cols" id="pricing"><h2>Цены</h2><article><h3>FREE</h3><p class="price">₴0 / навсегда</p><ul><li>Все базовые функции мессенджера</li><li>AI Gemini 2.5 (бесплатно)</li><li>Голосовые сообщения и звонки</li><li>16 ботов + API</li><li>2 ГБ облачного хранилища</li></ul></article><article><h3>PREMIUM</h3><p class="price">₴99 / месяц</p><ul><li>50 ГБ облачного хранилища</li><li>Все премиум-стикеры</li><li>Без рекламы</li><li>Приоритетная поддержка</li></ul></article><article><h3>BUSINESS</h3><p class="price">₴199 / пользователь / месяц</p><ul><li>Корпоративное управление</li><li>Логи и аналитика</li><li>API и интеграции</li><li>SLA 99.9%</li></ul></article></section>
+      <section class="wm-section" id="faq"><h2>FAQ</h2><details><summary>Безопасен ли WorldMates?</summary><p>Да. End-to-end шифрование для приватных чатов реализовано полностью. Также используется AES-256-GCM для медиа и двухфакторная аутентификация.</p></details><details><summary>Где хранятся данные?</summary><p>На серверах в Днепре и Киеве. Данные не покидают Украину.</p></details><details><summary>Что такое Hands-free режим?</summary><p>Особый режим голосового общения — отправляйте и получайте голосовые сообщения голосовой командой без прикосновения к телефону.</p></details><details><summary>Есть ли iOS-версия?</summary><p>Сейчас доступны Android 2.0.0 (Production) и Windows 0.8.4 Beta. iOS в разработке.</p></details></section>
+      <section class="wm-final-cta"><h2>Строим вместе 💙💛</h2><p>WorldMates — шаг к технологической независимости Украины. Присоединяйтесь к бета-тестированию!</p><div class="wm-cta-row"><a href="${WM.register}" class="wm-cta wm-cta--primary">Присоединиться к Beta</a><a href="${WM.site}" class="wm-cta wm-cta--ghost">Попробовать Web</a></div></section>
+    `
+  }
+};
+
+function setWmLanguage(lang) {
+  const selectedLang = wmMarketingData[lang] ? lang : 'ua';
+  const target = document.getElementById('wm-marketing-content');
+  if (!target) return;
+  target.innerHTML = wmMarketingData[selectedLang].html;
+  document.querySelectorAll('.wm-lang-btn').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.lang === selectedLang);
+  });
+  bindApkDownloadButtons();
+}
+
+async function triggerApkDownload(event) {
+  event.preventDefault();
+  const link = event.currentTarget;
+  const apkUrl = link.getAttribute('href');
+  try {
+    const response = await fetch(apkUrl, { credentials: 'omit' });
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status);
+    }
+    const blob = await response.blob();
+    const blobUrl = window.URL.createObjectURL(blob);
+    const tempLink = document.createElement('a');
+    tempLink.href = blobUrl;
+    tempLink.download = 'worldmates-latest.apk';
+    document.body.appendChild(tempLink);
+    tempLink.click();
+    tempLink.remove();
+    window.URL.revokeObjectURL(blobUrl);
+  } catch (error) {
+    window.location.href = apkUrl;
+  }
+}
+
+function bindApkDownloadButtons() {
+  document.querySelectorAll('.wm-apk-link').forEach((link) => {
+    link.removeEventListener('click', triggerApkDownload);
+    link.addEventListener('click', triggerApkDownload);
+  });
+}
+
+document.querySelectorAll('.wm-lang-btn').forEach((btn) => {
+  btn.addEventListener('click', () => setWmLanguage(btn.dataset.lang));
+});
+setWmLanguage('ua');
+
+var working = false;
+var $this = $('#login');
+var $state = $this.find('.errors');
+var $login_anim = $('.log_in_auth');
+      $('#login').ajaxForm({
+        url: Wo_Ajax_Requests_File() + '?f=login',
+        beforeSubmit: function(formArray) {
+          // Computed at actual submit time (not setup time) so this works
+          // regardless of whether login-verify-modal.js (container.phtml)
+          // finished loading before or after this inline script ran.
+          formArray.push({ name: 'device_fingerprint', value: window.wmGetOrCreateDeviceFingerprint ? window.wmGetOrCreateDeviceFingerprint() : '' });
+        },
+        beforeSend: function() {
+			$('.errors').addClass('errors-sty');
+    		working = true;
+    		$this.find('.disable_btn').attr("disabled", true);
+        },
+        success: function(data) {
+          if (data.status == 601 && window.wmShowLoginVerifyModal) {
+            working = false;
+            $this.find('.disable_btn').attr("disabled", false);
+            window.wmShowLoginVerifyModal(data, function (verifiedData) {
+              $login_anim.removeClass('d-none');
+              setTimeout(function () {
+                window.location.href = verifiedData.location;
+              }, 1000);
+            });
+          } else if (data.status == 200 || data.status == 600) {
+          	$login_anim.removeClass('d-none');
+            setTimeout(function () {
+            	window.location.href = data.location;
+            }, 1000);
+          } else {
+            var errors = data.errors.join("<br>");
+            $state.html(errors);
+          }
+          working = false;
+    	  $this.find('.disable_btn').attr("disabled", false);
+        }
+      });
+    const sign_in_btn = document.querySelector("#sign-in-btn");
+    const sign_up_btn = document.querySelector("#sign-up-btn");
+    const container = document.querySelector(".container-v5");
+    sign_up_btn.addEventListener("click", () => {
+      container.classList.add("sign-up-mode");
+    });
+    sign_in_btn.addEventListener("click", () => {
+      container.classList.remove("sign-up-mode");
+    });
+      
+});
+<?php if($wo['config']['googleLogin'] != 0): ?>
+function signOut() {
+	var auth2 = gapi.auth2.getAuthInstance();
+	auth2.signOut().then(function () {
+	  console.log('User signed out.');
+	});
+}
+
+function onSignIn(googleUser) {
+    // The ID token you need to pass to your backend:
+    var id_token = googleUser.getAuthResponse().id_token;
+    $.post(Wo_Ajax_Requests_File() + '?f=google_login', {id_token: id_token}, function(data, textStatus, xhr) {
+    	if (data.status == 200) {
+    		signOut();
+	        window.location.href = data.location;
+    	}
+    	else{
+		$this.find('.disable_btn').attr("disabled", false);
+	        $state.html(data.message);
+    	}
+    });
+}
+<?php endif; ?>
+
+function activateButton(element) {
+	if(element.checked) {
+		document.getElementById("sign_submit").disabled = false;
+	}
+	else  {
+		document.getElementById("sign_submit").disabled = true;
+	}
+};
+
+var working_s = false;
+var $this_s = $('#register');
+var $state_s = $this_s.find('.errors_2');
+var $login_anim_s = $('.register_auth');
+
+$(function() {
+	$this_s.ajaxForm({
+		url: Wo_Ajax_Requests_File() + '?f=register',
+		beforeSend: function() {
+					$('.errors_2').addClass('errors-sty errors');
+					<?php if ($wo['config']['password_complexity_system'] == 1) { ?>
+					if ($('.helper-text .length').hasClass('valid') && $('.helper-text .lowercase').hasClass('valid') && $('.helper-text .uppercase').hasClass('valid') && $('.helper-text .special').hasClass('valid')) {
+						working_s = true;
+						$this_s.find('button').attr("disabled", true);
+					}
+					else{
+						$state_s.html("<?php echo($wo['lang']['complexity_requirements']) ?>");
+						return false;
+					}
+					<?php } else{ ?>
+					working_s = true;
+					$this_s.find('button').attr("disabled", true);
+					<?php } ?>
+					working_s = true;
+					$this_s.find('button').attr("disabled", true);
+				},
+				success: function(data) {
+			if (data.status == 200) {
+				$login_anim_s.removeClass('d-none');
+				setTimeout(function () {
+					window.location.href = data.location + '/?cash='+Math.random();
+				}, 1000);
+			} else if (data.status == 300) {
+				window.location.href = data.location + '/?cash='+Math.random();
+			} else {
+				$this_s.find('button').attr("disabled", false);
+				$state_s.html(data.errors);
+			} 
+			working_s = false;
+		}
+	});
+});
+
+</script>

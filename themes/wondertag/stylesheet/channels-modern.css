@@ -1,0 +1,942 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   WorldMates — Channels feature visual layer.
+   New file, not folded into chat-modern.css (that file explicitly scopes
+   itself to message-bubble selectors — channels need an unrelated
+   card/grid/pinned-bar/reaction-chip vocabulary). Loaded after dark.css and
+   chat-modern.css in container.phtml, same filemtime()-based cache-busting.
+   Reuses --main/--main-color (defined once in layout/style.phtml) and the
+   same color-mix(in srgb, var(--main) X%, transparent) idiom used
+   throughout chat-modern.css. --wmc-spring/--wmc-smooth redeclared locally
+   so this file never silently depends on chat-modern.css's load order.
+
+   Lesson carried over from the chat feature's own hover-toolbar bug: the
+   comment section below is an IN-FLOW expandable block appended under each
+   post card, never a position:absolute/hover-gated overlay.
+
+   Revision 2: substantially more premium/animated pass — gradient banner
+   header, glowing avatar rings, top accent bars on cards, ambient drifting
+   background, staggered grid entrance, button shine sweep.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --wmc-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --wmc-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes wmc-ch-in {
+  0%   { opacity: 0; transform: translateY(14px) scale(.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Loading skeletons — shown by the PHP shell immediately on page load,
+   before any JS has had a chance to run, then replaced wholesale once
+   channelsListController.ts/channelFeedController.ts render real data. ──── */
+
+@keyframes wmc-ch-shimmer-sweep {
+  0%   { background-position: -150% 0; }
+  100% { background-position: 150% 0; }
+}
+
+.wm-skel {
+  border-radius: 8px;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--main) 6%, transparent) 25%,
+    color-mix(in srgb, var(--main) 14%, transparent) 50%,
+    color-mix(in srgb, var(--main) 6%, transparent) 75%);
+  background-size: 200% 100%;
+  animation: wmc-ch-shimmer-sweep 1.6s ease-in-out infinite;
+}
+.wm-skel-avatar { width: 58px; height: 58px; border-radius: 50%; flex-shrink: 0; }
+.wm-skel-avatar-lg { width: 78px; height: 78px; border-radius: 50%; flex-shrink: 0; }
+.wm-skel-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.wm-skel-line-lg { height: 15px; width: 70%; }
+.wm-skel-line-md { height: 13px; width: 90%; }
+.wm-skel-line-sm { height: 12px; width: 45%; }
+
+.wm-skeleton-card {
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--main) 10%, transparent);
+  border-radius: 20px;
+}
+.wm-skeleton-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 22px;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--main) 10%, transparent);
+  margin-bottom: 20px;
+}
+.wm-skeleton-post {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid color-mix(in srgb, var(--main) 10%, transparent);
+  border-radius: 20px;
+  margin-bottom: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-skel { animation: none !important; }
+}
+
+@keyframes wmc-ch-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(3%, -4%) scale(1.08); }
+}
+
+@keyframes wmc-ch-glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--main) 45%, transparent), 0 4px 16px rgb(0 0 0 / 18%); }
+  50%      { box-shadow: 0 0 0 4px color-mix(in srgb, var(--main) 25%, transparent), 0 4px 20px rgb(0 0 0 / 22%); }
+}
+
+/* ── 0. Ambient background — subtle drifting glow behind the whole page ──── */
+
+.wm-channels-toolbar,
+.wm-channel-header {
+  position: relative;
+}
+#wm-channels-root,
+#wm-channel-feed-root {
+  position: relative;
+}
+#wm-channels-root::before,
+#wm-channel-feed-root::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: -60px;
+  right: -60px;
+  height: 420px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 60% at 20% 0%, color-mix(in srgb, var(--main) 10%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 55% at 90% 10%, color-mix(in srgb, var(--main) 7%, transparent), transparent 70%);
+  animation: wmc-ch-drift 26s ease-in-out infinite;
+}
+
+/* ── 1. Channels list — toolbar, tabs, search ────────────────────────────── */
+
+.wm-channels-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0 22px;
+}
+
+.wm-channels-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--main) 5%, transparent);
+}
+.wm-channels-tab {
+  border: none;
+  background: transparent;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: .01em;
+  cursor: pointer;
+  transition: background-color .18s var(--wmc-smooth), color .18s, transform .16s var(--wmc-spring);
+}
+.wm-channels-tab:hover {
+  transform: translateY(-1px);
+}
+.wm-channels-tab.active {
+  background: linear-gradient(135deg, var(--main), color-mix(in srgb, var(--main) 65%, #000));
+  color: var(--main-color, #fff);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--main) 35%, transparent);
+}
+
+.wm-channels-search input {
+  border: 1px solid color-mix(in srgb, var(--main) 15%, transparent);
+  border-radius: 999px;
+  padding: 9px 18px;
+  min-width: 240px;
+  background: color-mix(in srgb, canvasText 4%, transparent);
+  transition: box-shadow .18s var(--wmc-smooth), border-color .18s;
+}
+.wm-channels-search input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--main) 45%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--main) 14%, transparent);
+}
+
+.wm-channels-empty {
+  padding: 48px 20px;
+  text-align: center;
+  opacity: .7;
+  grid-column: 1 / -1;
+}
+
+/* ── 2. Channel cards (list/grid) ─────────────────────────────────────────── */
+
+.wm-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 18px;
+}
+
+.wm-channel-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--main) 14%, transparent);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--main) 4%, transparent), transparent 60%);
+  box-shadow: 0 3px 14px rgb(0 0 0 / 7%), inset 0 1px 0 rgb(255 255 255 / 6%);
+  transition: transform .22s var(--wmc-spring), box-shadow .25s var(--wmc-smooth), border-color .25s;
+  animation: wmc-ch-in .35s var(--wmc-smooth) both;
+}
+.wm-channels-grid .wm-channel-card:nth-child(1) { animation-delay: .02s; }
+.wm-channels-grid .wm-channel-card:nth-child(2) { animation-delay: .06s; }
+.wm-channels-grid .wm-channel-card:nth-child(3) { animation-delay: .1s; }
+.wm-channels-grid .wm-channel-card:nth-child(4) { animation-delay: .14s; }
+.wm-channels-grid .wm-channel-card:nth-child(5) { animation-delay: .18s; }
+.wm-channels-grid .wm-channel-card:nth-child(6) { animation-delay: .22s; }
+.wm-channel-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--main), transparent);
+  opacity: 0;
+  transition: opacity .25s var(--wmc-smooth);
+}
+.wm-channel-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--main) 18%, transparent);
+  border-color: color-mix(in srgb, var(--main) 32%, transparent);
+}
+.wm-channel-card:hover::before {
+  opacity: 1;
+}
+
+.wm-channel-card-link {
+  display: flex;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+}
+.wm-channel-card-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+.wm-channel-card-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--main) 40%, transparent), 0 3px 10px rgb(0 0 0 / 12%);
+  transition: box-shadow .2s var(--wmc-smooth);
+}
+.wm-channel-card:hover .wm-channel-card-avatar {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--main) 60%, transparent), 0 4px 14px rgb(0 0 0 / 16%);
+}
+.wm-channel-unread-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff5a5a, #e02c2c);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgb(224 44 44 / 45%), 0 0 0 2px canvas;
+  animation: wmc-ch-chip-pop .3s var(--wmc-spring);
+}
+.wm-channel-card-body {
+  min-width: 0;
+}
+.wm-channel-card-name {
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wm-channel-verified {
+  color: var(--main);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--main) 50%, transparent));
+}
+.wm-channel-card-meta {
+  font-size: 12.5px;
+  opacity: .65;
+  margin: 0 0 4px;
+  font-weight: 500;
+}
+.wm-channel-card-desc {
+  font-size: 13px;
+  opacity: .8;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wm-channel-subscribe-btn {
+  position: relative;
+  overflow: hidden;
+  align-self: flex-start;
+  border: 1px solid color-mix(in srgb, var(--main) 40%, transparent);
+  background: transparent;
+  color: var(--main);
+  border-radius: 999px;
+  padding: 7px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  cursor: pointer;
+  transition: transform .18s var(--wmc-spring), background-color .18s, color .18s, box-shadow .2s var(--wmc-smooth);
+}
+.wm-channel-subscribe-btn:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--main) 10%, transparent);
+}
+.wm-channel-subscribe-btn:active { transform: translateY(0); }
+.wm-channel-subscribe-btn.subscribed {
+  background: linear-gradient(135deg, var(--main), color-mix(in srgb, var(--main) 65%, #000));
+  color: var(--main-color, #fff);
+  border-color: transparent;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--main) 35%, transparent);
+}
+
+/* ── 3. Channel feed header — gradient banner + glowing avatar ───────────── */
+
+.wm-channel-header {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 26px 22px;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--main) 16%, transparent);
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--main) 16%, transparent), transparent 55%),
+    linear-gradient(200deg, color-mix(in srgb, var(--main) 8%, transparent), transparent 65%);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 8%), inset 0 1px 0 rgb(255 255 255 / 10%);
+  margin-bottom: 20px;
+  animation: wmc-ch-in .4s var(--wmc-smooth) both;
+}
+.wm-channel-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 100% 0%, color-mix(in srgb, var(--main) 12%, transparent), transparent 70%);
+  pointer-events: none;
+}
+.wm-channel-header-avatar {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  animation: wmc-ch-glow-pulse 3.4s ease-in-out infinite;
+}
+.wm-channel-header-info {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+.wm-channel-header-name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.015em;
+  margin: 0 0 5px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.wm-channel-header-meta {
+  font-size: 13.5px;
+  opacity: .7;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.wm-channel-header-desc {
+  font-size: 14px;
+  opacity: .85;
+  margin: 0;
+  max-width: 560px;
+}
+.wm-channel-header .wm-channel-subscribe-btn {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── LIVE badge — must be impossible to miss ──────────────────────────────── */
+
+@keyframes wmc-live-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(255 45 45 / 55%), 0 4px 16px rgb(255 45 45 / 45%); }
+  50%      { box-shadow: 0 0 0 8px rgb(255 45 45 / 0%), 0 4px 22px rgb(255 45 45 / 65%); }
+}
+@keyframes wmc-live-dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .4; transform: scale(.8); }
+}
+@keyframes wmc-live-badge-in {
+  0%   { opacity: 0; transform: scale(.7); }
+  60%  { transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.wm-channel-live-badge {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  margin-right: 4px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff4d4d, #d61f1f);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-decoration: none;
+  white-space: nowrap;
+  animation: wmc-live-badge-in .35s var(--wmc-spring) both, wmc-live-glow 1.8s ease-in-out infinite;
+  transition: transform .18s var(--wmc-spring);
+}
+.wm-channel-live-badge:hover {
+  transform: translateY(-2px) scale(1.04);
+  color: #fff;
+}
+.wm-live-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  animation: wmc-live-dot-pulse 1.1s ease-in-out infinite;
+}
+.wm-live-viewers {
+  font-weight: 600;
+  opacity: .9;
+  font-size: 12.5px;
+}
+.wm-channel-not-found,
+.wm-channel-loading,
+.wm-channels-loading {
+  padding: 70px 20px;
+  text-align: center;
+  opacity: .7;
+  font-size: 14.5px;
+}
+
+/* ── 4. Pinned bar — icon + shimmer sweep ─────────────────────────────────── */
+
+@keyframes wmc-ch-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.wm-pinned-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--main);
+  border: 1px solid color-mix(in srgb, var(--main) 18%, transparent);
+  background:
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--main) 20%, transparent), transparent),
+    color-mix(in srgb, var(--main) 6%, transparent);
+  background-size: 200% 100%, 100% 100%;
+  animation: wmc-ch-shimmer 5s ease-in-out infinite, wmc-ch-in .3s var(--wmc-smooth) both;
+}
+
+/* ── 5. Post cards ─────────────────────────────────────────────────────────── */
+
+.wm-channel-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.wm-post-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--main) 14%, transparent);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 7%), inset 0 1px 0 rgb(255 255 255 / 6%);
+  transition: box-shadow .25s var(--wmc-smooth), border-color .25s, transform .2s var(--wmc-spring);
+  animation: wmc-ch-in .32s var(--wmc-smooth) both;
+}
+.wm-post-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--main), transparent);
+  opacity: 0;
+  transition: opacity .25s var(--wmc-smooth);
+}
+.wm-post-card:hover {
+  box-shadow: 0 10px 28px rgb(0 0 0 / 11%);
+  transform: translateY(-2px);
+}
+.wm-post-card:hover::before {
+  opacity: .7;
+}
+.wm-post-card.wm-post-pinned {
+  border-color: color-mix(in srgb, var(--main) 42%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--main) 28%, transparent), 0 3px 14px rgb(0 0 0 / 7%);
+}
+.wm-post-card.wm-post-pinned::before { opacity: .9; }
+
+.wm-post-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 11px;
+}
+.wm-post-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--main) 25%, transparent);
+}
+.wm-post-header-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.wm-post-author {
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -.005em;
+}
+.wm-post-time {
+  font-size: 12px;
+  opacity: .6;
+  font-weight: 500;
+}
+.wm-post-edited {
+  font-style: italic;
+  opacity: .8;
+}
+
+.wm-post-text {
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin: 0 0 11px;
+  word-break: break-word;
+}
+.wm-ch-hashtag,
+.wm-ch-mention {
+  color: var(--main);
+  text-decoration: none;
+  font-weight: 600;
+}
+.wm-ch-hashtag:hover,
+.wm-ch-mention:hover {
+  text-decoration: underline;
+}
+
+.wm-post-paywall {
+  padding: 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--main) 8%, transparent), transparent);
+  border: 1px dashed color-mix(in srgb, var(--main) 32%, transparent);
+  text-align: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 11px;
+}
+
+/* ── Polls ─────────────────────────────────────────────────────────────────── */
+
+@keyframes wmc-poll-in {
+  0%   { opacity: 0; transform: translateY(8px) scale(.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes wmc-poll-bar-fill {
+  0%   { width: 0 !important; }
+}
+@keyframes wmc-poll-check-pop {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.wm-poll {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--main) 18%, transparent);
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 11px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--main) 6%, transparent), transparent 65%);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 5%), inset 0 1px 0 rgb(255 255 255 / 6%);
+  animation: wmc-poll-in .3s var(--wmc-smooth) both;
+}
+.wm-poll::before {
+  content: "📊";
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 15px;
+  opacity: .35;
+}
+.wm-poll-question {
+  font-weight: 800;
+  font-size: 15.5px;
+  letter-spacing: -.01em;
+  margin: 0 0 13px;
+  padding-right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wm-poll-closed-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  opacity: .7;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.wm-poll-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.wm-poll-option {
+  position: relative;
+  border-radius: 12px;
+  font-size: 13.5px;
+  overflow: hidden;
+}
+.wm-poll-option-vote {
+  width: 100%;
+  border: 1.5px solid color-mix(in srgb, var(--main) 28%, transparent);
+  background: color-mix(in srgb, var(--main) 3%, transparent);
+  padding: 12px 16px;
+  text-align: left;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  transition: transform .16s var(--wmc-spring), background-color .18s, border-color .18s, box-shadow .2s var(--wmc-smooth);
+}
+.wm-poll-option-vote:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--main) 12%, transparent);
+  border-color: var(--main);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--main) 20%, transparent);
+}
+.wm-poll-option-result {
+  padding: 11px 16px;
+  border: 1.5px solid color-mix(in srgb, var(--main) 14%, transparent);
+  background: color-mix(in srgb, var(--main) 4%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 600;
+}
+.wm-poll-option-result.voted {
+  border-color: var(--main);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--main) 30%, transparent);
+}
+.wm-poll-option-result.voted .wm-poll-option-label::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--main);
+  color: var(--main-color, #fff);
+  font-size: 10px;
+  font-weight: 900;
+  animation: wmc-poll-check-pop .3s var(--wmc-spring) both;
+}
+.wm-poll-option-result.wm-poll-option-winner {
+  border-color: var(--main);
+}
+.wm-poll-option-bar {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--main) 30%, transparent),
+    color-mix(in srgb, var(--main) 14%, transparent));
+  animation: wmc-poll-bar-fill .6s var(--wmc-smooth) both;
+  transition: width .5s var(--wmc-smooth);
+}
+.wm-poll-option-label,
+.wm-poll-option-pct {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+}
+.wm-poll-option-pct {
+  opacity: .85;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.wm-poll-meta {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--main) 8%, transparent);
+  font-size: 12px;
+  opacity: .65;
+  font-weight: 600;
+}
+
+/* ── 6. Media grid — smart layout for 1-5+ items ─────────────────────────── */
+
+.wm-post-media-grid {
+  display: grid;
+  gap: 4px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 11px;
+}
+.wm-post-media-count-1 { grid-template-columns: 1fr; }
+.wm-post-media-count-2 { grid-template-columns: 1fr 1fr; }
+.wm-post-media-count-3,
+.wm-post-media-count-4,
+.wm-post-media-count-5 { grid-template-columns: 1fr 1fr; }
+.wm-post-media-item {
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s var(--wmc-smooth);
+}
+audio.wm-post-media-item { max-height: none; }
+.wm-post-media-grid:hover .wm-post-media-item {
+  transform: scale(1.02);
+}
+
+/* ── 7. Reactions ─────────────────────────────────────────────────────────── */
+
+.wm-reaction-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 11px;
+  flex-wrap: wrap;
+}
+.wm-reaction-chip {
+  border: 1px solid color-mix(in srgb, var(--main) 14%, transparent);
+  background: transparent;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 15px;
+  line-height: 1.3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform .16s var(--wmc-spring), background-color .18s, border-color .18s, box-shadow .2s var(--wmc-smooth);
+}
+.wm-reaction-chip:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--main) 9%, transparent);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 8%);
+}
+.wm-reaction-chip.active {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--main) 22%, transparent), color-mix(in srgb, var(--main) 10%, transparent));
+  border-color: color-mix(in srgb, var(--main) 50%, transparent);
+}
+.wm-reaction-chip.pop {
+  animation: wmc-ch-chip-pop .34s var(--wmc-spring);
+}
+@keyframes wmc-ch-chip-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.wm-reaction-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  opacity: .85;
+}
+
+/* ── 8. Post footer ───────────────────────────────────────────────────────── */
+
+.wm-post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  opacity: .75;
+  padding-top: 9px;
+  border-top: 1px solid color-mix(in srgb, var(--main) 8%, transparent);
+}
+.wm-post-views {
+  font-weight: 500;
+}
+.wm-post-comments-btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  transition: background-color .18s var(--wmc-smooth), transform .16s var(--wmc-spring);
+}
+.wm-post-comments-btn:hover {
+  background: color-mix(in srgb, var(--main) 9%, transparent);
+  transform: translateY(-1px);
+}
+
+/* ── 9. Comments — IN-FLOW expandable block, never absolute/hover-gated ──── */
+
+.wm-comments-section {
+  margin-top: 13px;
+  padding-top: 13px;
+  border-top: 1px solid color-mix(in srgb, var(--main) 8%, transparent);
+  animation: wmc-ch-in .24s var(--wmc-smooth) both;
+}
+
+.wm-comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.wm-comment-row {
+  display: flex;
+  gap: 9px;
+  animation: wmc-ch-in .22s var(--wmc-smooth) both;
+}
+.wm-comment-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.wm-comment-body {
+  flex: 1;
+  min-width: 0;
+  background: color-mix(in srgb, var(--main) 5%, transparent);
+  border-radius: 14px;
+  padding: 7px 13px;
+  transition: background-color .18s var(--wmc-smooth);
+}
+.wm-comment-row:hover .wm-comment-body {
+  background: color-mix(in srgb, var(--main) 8%, transparent);
+}
+.wm-comment-meta {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.wm-comment-author {
+  font-weight: 700;
+  font-size: 13px;
+}
+.wm-comment-time {
+  font-size: 11px;
+  opacity: .6;
+}
+.wm-comment-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.wm-comment-composer {
+  display: flex;
+  gap: 8px;
+}
+.wm-comment-input {
+  flex: 1;
+  border: 1px solid color-mix(in srgb, var(--main) 15%, transparent);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 13.5px;
+  background: color-mix(in srgb, canvasText 4%, transparent);
+  transition: box-shadow .18s var(--wmc-smooth), border-color .18s;
+}
+.wm-comment-input:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--main) 45%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--main) 14%, transparent);
+}
+.wm-comment-send-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--main-color, #fff);
+  background: linear-gradient(135deg, var(--main), color-mix(in srgb, var(--main) 65%, #000));
+  cursor: pointer;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--main) 30%, transparent);
+  transition: transform .18s var(--wmc-spring), box-shadow .22s var(--wmc-smooth);
+}
+.wm-comment-send-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--main) 40%, transparent);
+}
+.wm-comment-send-btn:active { transform: translateY(0); }
+
+/* ── 10. Reduced motion ───────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  #wm-channels-root::before,
+  #wm-channel-feed-root::before,
+  .wm-channel-card,
+  .wm-channel-header,
+  .wm-channel-header-avatar,
+  .wm-post-card,
+  .wm-comments-section,
+  .wm-comment-row,
+  .wm-pinned-bar,
+  .wm-reaction-chip,
+  .wm-channel-subscribe-btn,
+  .wm-comment-send-btn,
+  .wm-post-media-item,
+  .wm-post-comments-btn,
+  .wm-channels-tab {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,353 @@
+[2025-12-11 17:15:14] === SYNC SESSION REQUEST ===
+[2025-12-11 17:15:14] Method: POST
+[2025-12-11 17:15:14] Access token: b29e95d02715bfb76746...
+[2025-12-11 17:15:14] Platform: phone
+[2025-12-11 17:15:14] DB connected successfully
+[2025-12-11 17:15:14] ERROR: Cannot find user_id for this token
+[2025-12-11 17:25:46] === SYNC SESSION REQUEST ===
+[2025-12-11 17:25:46] Method: POST
+[2025-12-11 17:25:46] Access token: 5776acfe79308c512168...
+[2025-12-11 17:25:46] User ID: 1
+[2025-12-11 17:25:46] Platform: phone
+[2025-12-11 17:25:46] DB connected successfully
+[2025-12-11 17:25:46] User found: Alexandr
+[2025-12-11 17:25:46] SUCCESS: Session created: ID=25, user_id=1, platform=phone
+[2025-12-11 17:50:57] === SYNC SESSION REQUEST ===
+[2025-12-11 17:50:57] Method: POST
+[2025-12-11 17:50:57] Access token: ae519b6fd6a7b02262f1...
+[2025-12-11 17:50:57] User ID: 1
+[2025-12-11 17:50:57] Platform: phone
+[2025-12-11 17:50:57] DB connected successfully
+[2025-12-11 17:50:57] User found: Alexandr
+[2025-12-11 17:50:57] SUCCESS: Session created: ID=26, user_id=1, platform=phone
+[2025-12-16 16:33:46] === SYNC SESSION REQUEST ===
+[2025-12-16 16:33:46] Method: POST
+[2025-12-16 16:33:46] Access token: 591d189098318bd5e8b0...
+[2025-12-16 16:33:46] User ID: 1
+[2025-12-16 16:33:46] Platform: phone
+[2025-12-16 16:33:46] DB connected successfully
+[2025-12-16 16:33:46] User found: Alexandr
+[2025-12-16 16:33:46] SUCCESS: Session created: ID=27, user_id=1, platform=phone
+[2025-12-16 16:49:10] === SYNC SESSION REQUEST ===
+[2025-12-16 16:49:10] Method: POST
+[2025-12-16 16:49:10] Access token: 8b4abbaeb6d5c28a822e...
+[2025-12-16 16:49:10] User ID: 1
+[2025-12-16 16:49:10] Platform: phone
+[2025-12-16 16:49:10] DB connected successfully
+[2025-12-16 16:49:10] User found: Alexandr
+[2025-12-16 16:49:10] SUCCESS: Session created: ID=28, user_id=1, platform=phone
+[2025-12-16 22:20:24] === SYNC SESSION REQUEST ===
+[2025-12-16 22:20:24] Method: POST
+[2025-12-16 22:20:24] Access token: 55c99634bc4908a5db02...
+[2025-12-16 22:20:24] User ID: 1
+[2025-12-16 22:20:24] Platform: phone
+[2025-12-16 22:20:24] DB connected successfully
+[2025-12-16 22:20:24] User found: Alexandr
+[2025-12-16 22:20:24] SUCCESS: Session created: ID=29, user_id=1, platform=phone
+[2025-12-16 22:55:50] === SYNC SESSION REQUEST ===
+[2025-12-16 22:55:50] Method: POST
+[2025-12-16 22:55:50] Access token: 07332e98dcf00a36bbbd...
+[2025-12-16 22:55:50] User ID: 1
+[2025-12-16 22:55:50] Platform: phone
+[2025-12-16 22:55:50] DB connected successfully
+[2025-12-16 22:55:50] User found: Alexandr
+[2025-12-16 22:55:50] SUCCESS: Session created: ID=30, user_id=1, platform=phone
+[2025-12-16 23:12:00] === SYNC SESSION REQUEST ===
+[2025-12-16 23:12:00] Method: POST
+[2025-12-16 23:12:00] Access token: 6a08b1d7d436a234ab4c...
+[2025-12-16 23:12:00] User ID: 1
+[2025-12-16 23:12:00] Platform: phone
+[2025-12-16 23:12:00] DB connected successfully
+[2025-12-16 23:12:00] User found: Alexandr
+[2025-12-16 23:12:00] SUCCESS: Session created: ID=31, user_id=1, platform=phone
+[2025-12-17 08:32:01] === SYNC SESSION REQUEST ===
+[2025-12-17 08:32:01] Method: POST
+[2025-12-17 08:32:01] Access token: 5659a34ee07df7783bb5...
+[2025-12-17 08:32:01] User ID: 1
+[2025-12-17 08:32:01] Platform: phone
+[2025-12-17 08:32:01] DB connected successfully
+[2025-12-17 08:32:01] User found: Alexandr
+[2025-12-17 08:32:01] SUCCESS: Session created: ID=32, user_id=1, platform=phone
+[2025-12-17 10:00:50] === SYNC SESSION REQUEST ===
+[2025-12-17 10:00:50] Method: POST
+[2025-12-17 10:00:50] Access token: 9a22c192267b4aef1b58...
+[2025-12-17 10:00:50] User ID: 1
+[2025-12-17 10:00:50] Platform: phone
+[2025-12-17 10:00:50] DB connected successfully
+[2025-12-17 10:00:50] User found: Alexandr
+[2025-12-17 10:00:50] SUCCESS: Session created: ID=33, user_id=1, platform=phone
+[2025-12-17 10:13:24] === SYNC SESSION REQUEST ===
+[2025-12-17 10:13:24] Method: POST
+[2025-12-17 10:13:24] Access token: 479b788bdaf907e56cb0...
+[2025-12-17 10:13:24] User ID: 1
+[2025-12-17 10:13:24] Platform: phone
+[2025-12-17 10:13:24] DB connected successfully
+[2025-12-17 10:13:24] User found: Alexandr
+[2025-12-17 10:13:24] SUCCESS: Session created: ID=34, user_id=1, platform=phone
+[2025-12-17 13:03:36] === SYNC SESSION REQUEST ===
+[2025-12-17 13:03:36] Method: POST
+[2025-12-17 13:03:36] Access token: d595193c8289a8315318...
+[2025-12-17 13:03:36] User ID: 1
+[2025-12-17 13:03:36] Platform: phone
+[2025-12-17 13:03:36] DB connected successfully
+[2025-12-17 13:03:36] User found: Alexandr
+[2025-12-17 13:03:36] SUCCESS: Session created: ID=35, user_id=1, platform=phone
+[2025-12-17 14:20:17] === SYNC SESSION REQUEST ===
+[2025-12-17 14:20:17] Method: POST
+[2025-12-17 14:20:17] Access token: 8d186f06166dac0cf44e...
+[2025-12-17 14:20:17] User ID: 1
+[2025-12-17 14:20:17] Platform: phone
+[2025-12-17 14:20:17] DB connected successfully
+[2025-12-17 14:20:17] User found: Alexandr
+[2025-12-17 14:20:17] SUCCESS: Session created: ID=36, user_id=1, platform=phone
+[2025-12-18 08:50:25] === SYNC SESSION REQUEST ===
+[2025-12-18 08:50:25] Method: POST
+[2025-12-18 08:50:25] Access token: c36dbec7e4bb235efd24...
+[2025-12-18 08:50:25] User ID: 1
+[2025-12-18 08:50:25] Platform: phone
+[2025-12-18 08:50:25] DB connected successfully
+[2025-12-18 08:50:25] User found: Alexandr
+[2025-12-18 08:50:25] SUCCESS: Session created: ID=37, user_id=1, platform=phone
+[2025-12-18 19:09:26] === SYNC SESSION REQUEST ===
+[2025-12-18 19:09:26] Method: POST
+[2025-12-18 19:09:26] Access token: 590ef9e714890060101d...
+[2025-12-18 19:09:26] User ID: 1
+[2025-12-18 19:09:26] Platform: phone
+[2025-12-18 19:09:26] DB connected successfully
+[2025-12-18 19:09:26] User found: Alexandr
+[2025-12-18 19:09:26] SUCCESS: Session created: ID=38, user_id=1, platform=phone
+[2025-12-20 17:23:54] === SYNC SESSION REQUEST ===
+[2025-12-20 17:23:54] Method: POST
+[2025-12-20 17:23:54] Access token: 959a216059823220f07e...
+[2025-12-20 17:23:54] User ID: 1
+[2025-12-20 17:23:54] Platform: phone
+[2025-12-20 17:23:54] DB connected successfully
+[2025-12-20 17:23:54] User found: Alexandr
+[2025-12-20 17:23:54] SUCCESS: Session created: ID=39, user_id=1, platform=phone
+[2025-12-23 16:03:17] === SYNC SESSION REQUEST ===
+[2025-12-23 16:03:17] Method: POST
+[2025-12-23 16:03:17] Access token: 5c950b0cd30960ef3158...
+[2025-12-23 16:03:17] User ID: 1
+[2025-12-23 16:03:17] Platform: phone
+[2025-12-23 16:03:17] DB connected successfully
+[2025-12-23 16:03:17] User found: Alexandr
+[2025-12-23 16:03:17] SUCCESS: Session created: ID=40, user_id=1, platform=phone
+[2025-12-23 16:08:05] === SYNC SESSION REQUEST ===
+[2025-12-23 16:08:05] Method: POST
+[2025-12-23 16:08:05] Access token: f606d681b4af50fb77b7...
+[2025-12-23 16:08:05] User ID: 1
+[2025-12-23 16:08:05] Platform: phone
+[2025-12-23 16:08:05] DB connected successfully
+[2025-12-23 16:08:05] User found: Alexandr
+[2025-12-23 16:08:05] SUCCESS: Session created: ID=41, user_id=1, platform=phone
+[2025-12-24 08:41:28] === SYNC SESSION REQUEST ===
+[2025-12-24 08:41:28] Method: POST
+[2025-12-24 08:41:28] Access token: ab2024c5ba74b93fc8c9...
+[2025-12-24 08:41:28] User ID: 1
+[2025-12-24 08:41:28] Platform: phone
+[2025-12-24 08:41:28] DB connected successfully
+[2025-12-24 08:41:28] User found: Alexandr
+[2025-12-24 08:41:28] SUCCESS: Session created: ID=42, user_id=1, platform=phone
+[2025-12-24 17:31:39] === SYNC SESSION REQUEST ===
+[2025-12-24 17:31:39] Method: POST
+[2025-12-24 17:31:39] Access token: 757576c47150817848cb...
+[2025-12-24 17:31:39] User ID: 1
+[2025-12-24 17:31:39] Platform: phone
+[2025-12-24 17:31:39] DB connected successfully
+[2025-12-24 17:31:39] User found: Alexandr
+[2025-12-24 17:31:39] SUCCESS: Session created: ID=43, user_id=1, platform=phone
+[2025-12-25 08:14:20] === SYNC SESSION REQUEST ===
+[2025-12-25 08:14:20] Method: POST
+[2025-12-25 08:14:20] Access token: aaa25cd222c8ca139da9...
+[2025-12-25 08:14:20] User ID: 1
+[2025-12-25 08:14:20] Platform: phone
+[2025-12-25 08:14:20] DB connected successfully
+[2025-12-25 08:14:20] User found: Alexandr
+[2025-12-25 08:14:20] SUCCESS: Session created: ID=44, user_id=1, platform=phone
+[2025-12-25 17:02:09] === SYNC SESSION REQUEST ===
+[2025-12-25 17:02:09] Method: POST
+[2025-12-25 17:02:09] Access token: d00d1617c8c7f997ab1f...
+[2025-12-25 17:02:09] User ID: 1
+[2025-12-25 17:02:09] Platform: phone
+[2025-12-25 17:02:09] DB connected successfully
+[2025-12-25 17:02:09] User found: Alexandr
+[2025-12-25 17:02:09] SUCCESS: Session created: ID=45, user_id=1, platform=phone
+[2025-12-25 20:37:49] === SYNC SESSION REQUEST ===
+[2025-12-25 20:37:49] Method: POST
+[2025-12-25 20:37:49] Access token: a9b1f9cfdb7317bbfdac...
+[2025-12-25 20:37:49] User ID: 1
+[2025-12-25 20:37:49] Platform: phone
+[2025-12-25 20:37:49] DB connected successfully
+[2025-12-25 20:37:49] User found: Alexandr
+[2025-12-25 20:37:49] SUCCESS: Session created: ID=46, user_id=1, platform=phone
+[2025-12-25 21:26:51] === SYNC SESSION REQUEST ===
+[2025-12-25 21:26:51] Method: POST
+[2025-12-25 21:26:51] Access token: 4ae2b5688676b34cb175...
+[2025-12-25 21:26:51] User ID: 1
+[2025-12-25 21:26:51] Platform: phone
+[2025-12-25 21:26:51] DB connected successfully
+[2025-12-25 21:26:51] User found: Alexandr
+[2025-12-25 21:26:51] SUCCESS: Session created: ID=47, user_id=1, platform=phone
+[2026-02-23 09:04:35] === SYNC SESSION REQUEST ===
+[2026-02-23 09:04:35] Method: POST
+[2026-02-23 09:04:35] Access token: 8191351c1bec979033a2...
+[2026-02-23 09:04:35] User ID: 1
+[2026-02-23 09:04:35] Platform: phone
+[2026-02-23 09:04:35] DB connected successfully
+[2026-02-23 09:04:35] User found: Alexandr
+[2026-02-23 09:04:35] SUCCESS: Session created: ID=63, user_id=1, platform=phone
+[2026-02-23 09:35:40] === SYNC SESSION REQUEST ===
+[2026-02-23 09:35:40] Method: POST
+[2026-02-23 09:35:40] Access token: b7d3190a94dd6dd66f31...
+[2026-02-23 09:35:40] User ID: 1
+[2026-02-23 09:35:40] Platform: phone
+[2026-02-23 09:35:40] DB connected successfully
+[2026-02-23 09:35:40] User found: Alexandr
+[2026-02-23 09:35:40] SUCCESS: Session created: ID=64, user_id=1, platform=phone
+[2026-02-23 09:53:26] === SYNC SESSION REQUEST ===
+[2026-02-23 09:53:26] Method: POST
+[2026-02-23 09:53:26] Access token: 064405c351c5f2533d93...
+[2026-02-23 09:53:26] User ID: 1
+[2026-02-23 09:53:26] Platform: phone
+[2026-02-23 09:53:26] DB connected successfully
+[2026-02-23 09:53:26] User found: Alexandr
+[2026-02-23 09:53:26] SUCCESS: Session created: ID=65, user_id=1, platform=phone
+[2026-02-23 10:07:07] === SYNC SESSION REQUEST ===
+[2026-02-23 10:07:07] Method: POST
+[2026-02-23 10:07:07] Access token: 89d025d37797b66bf77b...
+[2026-02-23 10:07:07] User ID: 617
+[2026-02-23 10:07:07] Platform: phone
+[2026-02-23 10:07:07] DB connected successfully
+[2026-02-23 10:07:07] ERROR: User not found or inactive: user_id=617
+[2026-02-23 10:07:16] === SYNC SESSION REQUEST ===
+[2026-02-23 10:07:16] Method: POST
+[2026-02-23 10:07:16] Access token: 2282b4d20411b4e9e6ed...
+[2026-02-23 10:07:16] User ID: 617
+[2026-02-23 10:07:16] Platform: phone
+[2026-02-23 10:07:16] DB connected successfully
+[2026-02-23 10:07:16] ERROR: User not found or inactive: user_id=617
+[2026-02-23 10:28:39] === SYNC SESSION REQUEST ===
+[2026-02-23 10:28:39] Method: POST
+[2026-02-23 10:28:39] Access token: 5d603924a4e7c87fac81...
+[2026-02-23 10:28:39] User ID: 1
+[2026-02-23 10:28:39] Platform: phone
+[2026-02-23 10:28:39] DB connected successfully
+[2026-02-23 10:28:39] User found: Alexandr
+[2026-02-23 10:28:39] SUCCESS: Session created: ID=66, user_id=1, platform=phone
+[2026-02-23 13:33:56] === SYNC SESSION REQUEST ===
+[2026-02-23 13:33:56] Method: POST
+[2026-02-23 13:33:56] Access token: be4c41651fbb596c9d20...
+[2026-02-23 13:33:56] User ID: 1
+[2026-02-23 13:33:56] Platform: phone
+[2026-02-23 13:33:56] DB connected successfully
+[2026-02-23 13:33:56] User found: Alexandr
+[2026-02-23 13:33:56] SUCCESS: Session created: ID=67, user_id=1, platform=phone
+[2026-02-23 14:30:18] === SYNC SESSION REQUEST ===
+[2026-02-23 14:30:18] Method: POST
+[2026-02-23 14:30:18] Access token: 28719c46ade6243c91a5...
+[2026-02-23 14:30:18] User ID: 617
+[2026-02-23 14:30:18] Platform: phone
+[2026-02-23 14:30:18] DB connected successfully
+[2026-02-23 14:30:18] ERROR: User not found or inactive: user_id=617
+[2026-02-23 14:30:42] === SYNC SESSION REQUEST ===
+[2026-02-23 14:30:42] Method: POST
+[2026-02-23 14:30:42] Access token: cff636c99eced0bf1abe...
+[2026-02-23 14:30:42] User ID: 1
+[2026-02-23 14:30:42] Platform: phone
+[2026-02-23 14:30:42] DB connected successfully
+[2026-02-23 14:30:42] User found: Alexandr
+[2026-02-23 14:30:42] SUCCESS: Session created: ID=68, user_id=1, platform=phone
+[2026-02-23 14:32:06] === SYNC SESSION REQUEST ===
+[2026-02-23 14:32:06] Method: POST
+[2026-02-23 14:32:06] Access token: 2525f514b789ecca0d7a...
+[2026-02-23 14:32:06] User ID: 617
+[2026-02-23 14:32:06] Platform: phone
+[2026-02-23 14:32:06] DB connected successfully
+[2026-02-23 14:32:06] ERROR: User not found or inactive: user_id=617
+[2026-02-23 15:34:20] === SYNC SESSION REQUEST ===
+[2026-02-23 15:34:20] Method: POST
+[2026-02-23 15:34:20] Access token: 93f77906946e2a8daebb...
+[2026-02-23 15:34:20] User ID: 1
+[2026-02-23 15:34:20] Platform: phone
+[2026-02-23 15:34:20] DB connected successfully
+[2026-02-23 15:34:20] User found: Alexandr
+[2026-02-23 15:34:20] SUCCESS: Session created: ID=69, user_id=1, platform=phone
+[2026-02-23 18:43:09] === SYNC SESSION REQUEST ===
+[2026-02-23 18:43:09] Method: POST
+[2026-02-23 18:43:09] Access token: 80a52e905166ffbac042...
+[2026-02-23 18:43:09] User ID: 617
+[2026-02-23 18:43:09] Platform: phone
+[2026-02-23 18:43:09] DB connected successfully
+[2026-02-23 18:43:09] ERROR: User not found or inactive: user_id=617
+[2026-02-23 18:47:11] === SYNC SESSION REQUEST ===
+[2026-02-23 18:47:11] Method: POST
+[2026-02-23 18:47:11] Access token: 84cd5cb9993917bcd643...
+[2026-02-23 18:47:11] User ID: 1
+[2026-02-23 18:47:11] Platform: phone
+[2026-02-23 18:47:11] DB connected successfully
+[2026-02-23 18:47:11] User found: Alexandr
+[2026-02-23 18:47:11] SUCCESS: Session created: ID=70, user_id=1, platform=phone
+[2026-02-23 18:56:19] === SYNC SESSION REQUEST ===
+[2026-02-23 18:56:19] Method: POST
+[2026-02-23 18:56:19] Access token: e2653197f508093ae228...
+[2026-02-23 18:56:19] User ID: 1
+[2026-02-23 18:56:19] Platform: phone
+[2026-02-23 18:56:19] DB connected successfully
+[2026-02-23 18:56:19] User found: Alexandr
+[2026-02-23 18:56:19] SUCCESS: Session created: ID=71, user_id=1, platform=phone
+[2026-02-23 19:16:28] === SYNC SESSION REQUEST ===
+[2026-02-23 19:16:28] Method: POST
+[2026-02-23 19:16:28] Access token: 114a7b899c7e76daafae...
+[2026-02-23 19:16:28] User ID: 1
+[2026-02-23 19:16:28] Platform: phone
+[2026-02-23 19:16:28] DB connected successfully
+[2026-02-23 19:16:28] User found: Alexandr
+[2026-02-23 19:16:28] SUCCESS: Session created: ID=72, user_id=1, platform=phone
+[2026-02-23 19:18:18] === SYNC SESSION REQUEST ===
+[2026-02-23 19:18:18] Method: POST
+[2026-02-23 19:18:18] Access token: 5fa098f3f55c9d8c2ddc...
+[2026-02-23 19:18:18] User ID: 24
+[2026-02-23 19:18:18] Platform: phone
+[2026-02-23 19:18:18] DB connected successfully
+[2026-02-23 19:18:18] User found: liza_seiya
+[2026-02-23 19:18:18] SUCCESS: Session created: ID=73, user_id=24, platform=phone
+[2026-03-01 15:12:39] === SYNC SESSION REQUEST ===
+[2026-03-01 15:12:39] Method: POST
+[2026-03-01 15:12:39] Access token: f4c16e7511e8eddd2ec3...
+[2026-03-01 15:12:39] User ID: 1
+[2026-03-01 15:12:39] Platform: phone
+[2026-03-01 15:12:39] DB connected successfully
+[2026-03-01 15:12:39] User found: Alexandr
+[2026-03-01 15:12:39] SUCCESS: Session created: ID=74, user_id=1, platform=phone
+[2026-03-02 19:13:04] === SYNC SESSION REQUEST ===
+[2026-03-02 19:13:04] Method: POST
+[2026-03-02 19:13:04] Access token: d6b5120afced92cdb974...
+[2026-03-02 19:13:04] User ID: 25
+[2026-03-02 19:13:04] Platform: phone
+[2026-03-02 19:13:04] DB connected successfully
+[2026-03-02 19:13:04] User found: Alinusik
+[2026-03-02 19:13:04] SUCCESS: Session created: ID=75, user_id=25, platform=phone
+[2026-03-09 08:27:52] === SYNC SESSION REQUEST ===
+[2026-03-09 08:27:52] Method: POST
+[2026-03-09 08:27:52] Access token: 9b9cc8a72a924da3fbdb...
+[2026-03-09 08:27:52] User ID: 1
+[2026-03-09 08:27:52] Platform: phone
+[2026-03-09 08:27:52] DB connected successfully
+[2026-03-09 08:27:52] User found: Alexandr
+[2026-03-09 08:27:52] SUCCESS: Session created: ID=76, user_id=1, platform=phone
+[2026-03-09 08:28:29] === SYNC SESSION REQUEST ===
+[2026-03-09 08:28:29] Method: POST
+[2026-03-09 08:28:29] Access token: eb4485475136b014d32e...
+[2026-03-09 08:28:29] User ID: 8
+[2026-03-09 08:28:29] Platform: phone
+[2026-03-09 08:28:29] DB connected successfully
+[2026-03-09 08:28:29] User found: dncdante
+[2026-03-09 08:28:29] SUCCESS: Session created: ID=77, user_id=8, platform=phone
+[2026-03-10 11:09:27] === SYNC SESSION REQUEST ===
+[2026-03-10 11:09:27] Method: POST
+[2026-03-10 11:09:27] Access token: 02c99d96cb288bdf635b...
+[2026-03-10 11:09:27] User ID: 8
+[2026-03-10 11:09:27] Platform: phone
+[2026-03-10 11:09:27] DB connected successfully
+[2026-03-10 11:09:27] User found: dncdante
+[2026-03-10 11:09:27] SUCCESS: Session created: ID=78, user_id=8, platform=phone

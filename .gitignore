@@ -1,0 +1,15 @@
+/changes
+/cache
+/upload
+/*_updated.php
+/config.php
+/upload/photos/2018
+/upload/photos/2017
+/upload/videos/
+/upload/sounds/
+/upload/photos/
+
+# Separate/duplicate Node.js backend copy living inside the site tree — has its
+# own .env + config.json with production secrets (DB, SMTP, etc.); excluded
+# wholesale rather than piecemeal so nothing in it can slip into a public repo.
+/nodejs/

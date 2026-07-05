@@ -1,0 +1,25 @@
+<div class="page-margin">
+	<div class="container">
+		<h2 class="tag_page_title m5"><?php echo $wo['lang']['channels']; ?></h2>
+		<ul class="list-unstyled tag_page_nav">
+			<?php if ($wo['config']['can_use_groups']) { ?>
+				<li class="separate"><a class="btn-mat" href="<?php echo Wo_SeoLink('index.php?link1=groups'); ?>" data-ajax="?link1=groups"><?php echo $wo['lang']['my_groups'] ?></a></li>
+			<?php } ?>
+			<li><a class="btn-mat" href="<?php echo Wo_SeoLink('index.php?link1=suggested-groups'); ?>" data-ajax="?link1=suggested-groups"><?php echo $wo['lang']['suggested_groups'] ?></a></li>
+			<li><a class="btn-mat" href="<?php echo Wo_SeoLink('index.php?link1=joined_groups'); ?>" data-ajax="?link1=joined_groups"><?php echo $wo['lang']['joined_groups'] ?></a></li>
+			<li class="active"><a class="btn-mat" href="<?php echo Wo_SeoLink('index.php?link1=channels'); ?>" data-ajax="?link1=channels"><?php echo $wo['lang']['channels'] ?></a></li>
+		</ul>
+		<!-- Everything below is rendered client-side by channelsListController.ts
+		(web-e2ee-src/channelsListController.ts), called from container.phtml's
+		bootstrap once WondertagChat.initChannelsListPage() is available -- this
+		template is intentionally just page chrome + a mount point, same
+		"thin shell" approach as layout/messages/content.phtml. -->
+		<div id="wm-channels-root">
+			<div class="wm-channels-grid wm-skeleton-grid">
+				<div class="wm-skeleton-card"><div class="wm-skel wm-skel-avatar"></div><div class="wm-skel-lines"><div class="wm-skel wm-skel-line-lg"></div><div class="wm-skel wm-skel-line-sm"></div></div></div>
+				<div class="wm-skeleton-card"><div class="wm-skel wm-skel-avatar"></div><div class="wm-skel-lines"><div class="wm-skel wm-skel-line-lg"></div><div class="wm-skel wm-skel-line-sm"></div></div></div>
+				<div class="wm-skeleton-card"><div class="wm-skel wm-skel-avatar"></div><div class="wm-skel-lines"><div class="wm-skel wm-skel-line-lg"></div><div class="wm-skel wm-skel-line-sm"></div></div></div>
+			</div>
+		</div>
+	</div>
+</div>

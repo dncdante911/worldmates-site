@@ -1,0 +1,18 @@
+{
+  "name": "wondertag-e2ee",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser E2EE + real-time chat bundle for the Wondertag theme. Ported from windows-messenger/src (signal.ts, e2ee.ts, groupE2EE.ts) — keep protocol logic in sync with that project.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.0.1",
+    "livekit-client": "^2.9.0",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2"
+  }
+}
